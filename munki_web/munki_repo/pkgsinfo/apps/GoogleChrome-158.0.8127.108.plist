@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-11-24T05:59:24Z</date>
+		<date>2026-12-02T06:05:17Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,32 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Chrome-like keyword search for Safari.</string>
-	<key>developer</key>
-	<string>Duck Duck Go</string>
+	<string>Chrome is a fast, simple, and secure web browser, built for the modern web.</string>
 	<key>display_name</key>
-	<string>DuckDuckGo</string>
+	<string>Google Chrome</string>
 	<key>installer_item_hash</key>
-	<string>8be54248e51b526c6be7eca52d066978f148b185da4db902c16ed34956b26de3</string>
+	<string>3ac723865e954d488bb7ea8c1d6eb313ca8edce9346b61f942ca4fccaa0649a7</string>
 	<key>installer_item_location</key>
-	<string>apps/DuckDuckGo/DuckDuckGo-1.217.0.dmg</string>
+	<string>apps/GoogleChrome-158.0.8127.108.dmg</string>
 	<key>installer_item_size</key>
-	<integer>167348</integer>
+	<integer>282500</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.duckduckgo.macos.browser</string>
+			<string>com.google.Chrome</string>
 			<key>CFBundleName</key>
-			<string>DuckDuckGo</string>
+			<string>Chrome</string>
 			<key>CFBundleShortVersionString</key>
-			<string>1.217.0</string>
+			<string>158.0.8127.108</string>
 			<key>CFBundleVersion</key>
-			<string>880</string>
+			<string>8127.108</string>
 			<key>minosversion</key>
-			<string>12.3</string>
+			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/DuckDuckGo.app</string>
+			<string>/Applications/Google Chrome.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,13 +58,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>DuckDuckGo.app</string>
+			<string>Google Chrome.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>12.3</string>
+	<string>13.0</string>
 	<key>name</key>
-	<string>DuckDuckGo</string>
+	<string>GoogleChrome</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>uninstall_method</key>
@@ -74,6 +72,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>1.217.0</string>
+	<string>158.0.8127.108</string>
 </dict>
 </plist>
