@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-11-26T06:10:30Z</date>
+		<date>2026-12-04T05:54:37Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.</string>
+	<string>Google's agentic development platform, evolving the IDE into the agent-first era.</string>
 	<key>developer</key>
-	<string>Zed Industries, Inc.</string>
+	<string>Google</string>
 	<key>display_name</key>
-	<string>Zed</string>
+	<string>Antigravity</string>
 	<key>installer_item_hash</key>
-	<string>36ab60379627730fc3ac6ab79bc57dba7a1cf6d6df8117b8e22190d9b639fff5</string>
+	<string>61ad3706e155b412c274180e171617483e551ab0c557b443627a930a07093171</string>
 	<key>installer_item_location</key>
-	<string>apps/Zed/Zed-1.30.2.dmg</string>
+	<string>apps/Antigravity/Antigravity-2.38.0.dmg</string>
 	<key>installer_item_size</key>
-	<integer>85993</integer>
+	<integer>238356</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>dev.zed.Zed</string>
+			<string>com.google.antigravity</string>
 			<key>CFBundleName</key>
-			<string>Zed</string>
+			<string>Antigravity</string>
 			<key>CFBundleShortVersionString</key>
-			<string>1.30.2</string>
+			<string>2.38.0</string>
 			<key>CFBundleVersion</key>
-			<string>20261125.161922</string>
+			<string>2.38.0</string>
 			<key>minosversion</key>
-			<string>12.0</string>
+			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/Zed.app</string>
+			<string>/Applications/Antigravity.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,13 +60,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Zed.app</string>
+			<string>Antigravity.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>12.0</string>
+	<string>13.0</string>
 	<key>name</key>
-	<string>Zed</string>
+	<string>Antigravity</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>unattended_uninstall</key>
@@ -76,6 +76,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>1.30.2</string>
+	<string>2.38.0</string>
 </dict>
 </plist>

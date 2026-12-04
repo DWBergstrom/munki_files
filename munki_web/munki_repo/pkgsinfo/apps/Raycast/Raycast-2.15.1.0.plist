@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-11-28T06:04:33Z</date>
+		<date>2026-12-04T06:10:06Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -28,11 +28,11 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 	<key>display_name</key>
 	<string>Raycast</string>
 	<key>installer_item_hash</key>
-	<string>a043158c0f68c53104ae486a45f7b2752e3899be661cbd046ee488b02e3e341c</string>
+	<string>4998c459b6a6cdf232f055e90ccf67e4a9d7108ded0aadaca6ef8033bd6f26da</string>
 	<key>installer_item_location</key>
-	<string>apps/Raycast/Raycast-2.14.1.0.dmg</string>
+	<string>apps/Raycast/Raycast-2.15.1.0.dmg</string>
 	<key>installer_item_size</key>
-	<integer>154933</integer>
+	<integer>154688</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
@@ -43,7 +43,7 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 			<key>CFBundleName</key>
 			<string>Raycast</string>
 			<key>CFBundleShortVersionString</key>
-			<string>2.14.1.0</string>
+			<string>2.15.1.0</string>
 			<key>CFBundleVersion</key>
 			<string>0</string>
 			<key>minosversion</key>
@@ -78,6 +78,6 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>2.14.1.0</string>
+	<string>2.15.1.0</string>
 </dict>
 </plist>
