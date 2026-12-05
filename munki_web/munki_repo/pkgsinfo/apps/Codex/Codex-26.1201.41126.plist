@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-11-28T06:02:45Z</date>
+		<date>2026-12-05T06:01:04Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Get up and running with Llama 3.2, Mistral, Gemma 2, and other large language models.</string>
+	<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
 	<key>developer</key>
-	<string>Infra Technologies, Inc</string>
+	<string>OpenAI</string>
 	<key>display_name</key>
-	<string>Ollama</string>
+	<string>Codex</string>
 	<key>installer_item_hash</key>
-	<string>9affe1dd6172d3a38f49ba84f5ca6ae74895badc6277fc5679f16bf92673d27f</string>
+	<string>38b06e83cbe7e4bd918c7127ebe20fb2fce9bd6de4a103727769544bfb6fe9d4</string>
 	<key>installer_item_location</key>
-	<string>apps/Ollama/Ollama-0.40.19.dmg</string>
+	<string>apps/Codex/Codex-26.1201.41126.dmg</string>
 	<key>installer_item_size</key>
-	<integer>231423</integer>
+	<integer>508794</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.electron.ollama</string>
+			<string>com.openai.codex</string>
 			<key>CFBundleName</key>
-			<string>Ollama</string>
+			<string>ChatGPT</string>
 			<key>CFBundleShortVersionString</key>
-			<string>0.40.19</string>
+			<string>26.1201.41126</string>
 			<key>CFBundleVersion</key>
-			<string>0.40.19</string>
+			<string>33981</string>
 			<key>minosversion</key>
-			<string>14.0</string>
+			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/Ollama.app</string>
+			<string>/Applications/ChatGPT.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,25 +60,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Ollama.app</string>
+			<string>ChatGPT.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>14.0</string>
+	<string>13.0</string>
 	<key>name</key>
-	<string>Ollama</string>
-	<key>postinstall_script</key>
-	<string>#!/bin/bash
-
-# Script built from: https://github.com/ollama/ollama/issues/851#issuecomment-1889808636
-# Please note admin rights are still needed as the file that records whether first time run has completed is located in the Users home folder. see https://github.com/ollama/ollama/issues/6814
-
-# Install Command Line Tools
-if ! [ -f /usr/local/bin/ollama ]; then
-  /usr/bin/touch /usr/local/bin/ollama ; /bin/ln -s -f /Applications/Ollama.app/Contents/Resources/ollama /usr/local/bin/ollama
-fi
-
-exit</string>
+	<string>Codex</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>unattended_uninstall</key>
@@ -88,6 +76,6 @@ exit</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>0.40.19</string>
+	<string>26.1201.41126</string>
 </dict>
 </plist>

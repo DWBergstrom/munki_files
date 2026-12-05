@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-02T05:58:55Z</date>
+		<date>2026-12-05T05:58:18Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -26,11 +26,11 @@
 	<key>display_name</key>
 	<string>Claude</string>
 	<key>installer_item_hash</key>
-	<string>70b5340f479394674303e64a8b5e05c22c5e50ebc48f0953852249cbb9635a7f</string>
+	<string>f457840b26b8775974604addb826a42d3032eafcfe878be2c5fb988883a8c25a</string>
 	<key>installer_item_location</key>
-	<string>apps/Claude/Claude-18.19841.1.dmg</string>
+	<string>apps/Claude/Claude-18.35363.2.dmg</string>
 	<key>installer_item_size</key>
-	<integer>409229</integer>
+	<integer>407730</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
@@ -41,9 +41,9 @@
 			<key>CFBundleName</key>
 			<string>Claude</string>
 			<key>CFBundleShortVersionString</key>
-			<string>18.19841.1</string>
+			<string>18.35363.2</string>
 			<key>CFBundleVersion</key>
-			<string>18.19841.1</string>
+			<string>18.35363.2</string>
 			<key>minosversion</key>
 			<string>13.0</string>
 			<key>path</key>
@@ -76,6 +76,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>18.19841.1</string>
+	<string>18.35363.2</string>
 </dict>
 </plist>
