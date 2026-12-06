@@ -34893,58 +34893,6 @@ exit 0</string>
 		<array>
 			<string>testing</string>
 		</array>
-		<key>description</key>
-		<string>Work with Claude directly in your codebase. Build, debug, and ship from your terminal, IDE, Slack, or the web. Describe what you need, and Claude handles the rest.</string>
-		<key>developer</key>
-		<string>Anthropic</string>
-		<key>display_name</key>
-		<string>claude code</string>
-		<key>installed_size</key>
-		<integer>400395</integer>
-		<key>installer_item_hash</key>
-		<string>3156be48ef206f56786d72f40f11d0c0447afc9d369022776659cf77b6e05c23</string>
-		<key>installer_item_location</key>
-		<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.336.pkg</string>
-		<key>installer_item_size</key>
-		<integer>178331</integer>
-		<key>name</key>
-		<string>ClaudeCode</string>
-		<key>receipts</key>
-		<array>
-			<dict>
-				<key>installed_size</key>
-				<integer>400395</integer>
-				<key>packageid</key>
-				<string>com.github.autopkg.ClaudeCode</string>
-				<key>version</key>
-				<string>2.1.336</string>
-			</dict>
-		</array>
-		<key>supported_architectures</key>
-		<array>
-			<string>arm64</string>
-		</array>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>removepackages</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>2.1.336</string>
-		<key>version_script</key>
-		<string>#!/bin/sh
-/usr/local/bin/claude --version | /usr/bin/grep -oE '[0-9]+(\.[0-9]+)+'</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
 		<key>category</key>
 		<string>Utilities</string>
 		<key>description</key>
@@ -38231,72 +38179,6 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Claude</string>
 		<key>installer_item_hash</key>
-		<string>b761d8fc509d3abb8984d6d6710c5b2a46efbc0a18f2a67525dfb129fb39c4d7</string>
-		<key>installer_item_location</key>
-		<string>apps/Claude/Claude-18.35363.0.dmg</string>
-		<key>installer_item_size</key>
-		<integer>407578</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.anthropic.claudefordesktop</string>
-				<key>CFBundleName</key>
-				<string>Claude</string>
-				<key>CFBundleShortVersionString</key>
-				<string>18.35363.0</string>
-				<key>CFBundleVersion</key>
-				<string>18.35363.0</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/Claude.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Claude.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Claude</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>18.35363.0</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Your AI partner on desktop. Fast, focused, and designed for deep work.</string>
-		<key>developer</key>
-		<string>Anthropic PBC</string>
-		<key>display_name</key>
-		<string>Claude</string>
-		<key>installer_item_hash</key>
 		<string>f457840b26b8775974604addb826a42d3032eafcfe878be2c5fb988883a8c25a</string>
 		<key>installer_item_location</key>
 		<string>apps/Claude/Claude-18.35363.2.dmg</string>
@@ -40958,72 +40840,6 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>20240203-110809-5046fc22</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
-		<key>developer</key>
-		<string>OpenAI</string>
-		<key>display_name</key>
-		<string>Codex</string>
-		<key>installer_item_hash</key>
-		<string>6b159b596ff98a90674a7e3e321347c93f136cd14eb61837236c636131a15649</string>
-		<key>installer_item_location</key>
-		<string>apps/Codex/Codex-26.1123.101703.dmg</string>
-		<key>installer_item_size</key>
-		<integer>512451</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.openai.codex</string>
-				<key>CFBundleName</key>
-				<string>ChatGPT</string>
-				<key>CFBundleShortVersionString</key>
-				<string>26.1123.101703</string>
-				<key>CFBundleVersion</key>
-				<string>33106</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/ChatGPT.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>ChatGPT.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Codex</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>26.1123.101703</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -45174,6 +44990,72 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>3.4.5</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Open-source menu bar toolkit bundling several small macOS utilities.</string>
+		<key>developer</key>
+		<string>Pedro Gomes</string>
+		<key>display_name</key>
+		<string>Vorssaint</string>
+		<key>installer_item_hash</key>
+		<string>38adcdfd768502cf14b926eff73c5be1b8c41b5c008ef9f0ce086204f86169de</string>
+		<key>installer_item_location</key>
+		<string>apps/Vorssaint/Vorssaint-3.4.6.dmg</string>
+		<key>installer_item_size</key>
+		<integer>29664</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.vorssaint.utils</string>
+				<key>CFBundleName</key>
+				<string>Vorssaint</string>
+				<key>CFBundleShortVersionString</key>
+				<string>3.4.6</string>
+				<key>CFBundleVersion</key>
+				<string>108</string>
+				<key>minosversion</key>
+				<string>14.0</string>
+				<key>path</key>
+				<string>/Applications/Vorssaint.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Vorssaint.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>14.0</string>
+		<key>name</key>
+		<string>Vorssaint</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>unattended_uninstall</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>3.4.6</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
