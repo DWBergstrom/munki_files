@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-01T05:59:29Z</date>
+		<date>2026-12-09T06:01:28Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,32 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Chrome-like keyword search for Safari.</string>
-	<key>developer</key>
-	<string>Duck Duck Go</string>
+	<string>Mozilla Firefox is a free and open source web browser.</string>
 	<key>display_name</key>
-	<string>DuckDuckGo</string>
+	<string>Mozilla Firefox</string>
 	<key>installer_item_hash</key>
-	<string>d84cbac916870f3a62233b7930cdb76d346898cd8f57d8dd83e06f6e8cc8bc83</string>
+	<string>5a4df3dcf430831b698bc5ba95a2bf607a05401aab25630223261e382bcdd536</string>
 	<key>installer_item_location</key>
-	<string>apps/DuckDuckGo/DuckDuckGo-1.218.0.dmg</string>
+	<string>apps/firefox/Firefox-162.0.dmg</string>
 	<key>installer_item_size</key>
-	<integer>168154</integer>
+	<integer>164676</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.duckduckgo.macos.browser</string>
+			<string>org.mozilla.firefox</string>
 			<key>CFBundleName</key>
-			<string>DuckDuckGo</string>
+			<string>Firefox</string>
 			<key>CFBundleShortVersionString</key>
-			<string>1.218.0</string>
+			<string>162.0</string>
 			<key>CFBundleVersion</key>
-			<string>888</string>
+			<string>16226.12.2</string>
 			<key>minosversion</key>
-			<string>12.3</string>
+			<string>10.15.0</string>
 			<key>path</key>
-			<string>/Applications/DuckDuckGo.app</string>
+			<string>/Applications/Firefox.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -59,14 +57,16 @@
 		<dict>
 			<key>destination_path</key>
 			<string>/Applications</string>
+			<key>mode</key>
+			<string>ug+w,o-w</string>
 			<key>source_item</key>
-			<string>DuckDuckGo.app</string>
+			<string>Firefox.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>12.3</string>
+	<string>10.15.0</string>
 	<key>name</key>
-	<string>DuckDuckGo</string>
+	<string>Firefox</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>uninstall_method</key>
@@ -74,6 +74,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>1.218.0</string>
+	<string>162.0</string>
 </dict>
 </plist>
