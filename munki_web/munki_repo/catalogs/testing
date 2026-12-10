@@ -15168,68 +15168,6 @@ LOGGED_IN_USER=$(/usr/bin/stat -f%Su /dev/console);
 		<array>
 			<string>testing</string>
 		</array>
-		<key>description</key>
-		<string>Chrome is a fast, simple, and secure web browser, built for the modern web.</string>
-		<key>display_name</key>
-		<string>Google Chrome</string>
-		<key>installer_item_hash</key>
-		<string>3ac723865e954d488bb7ea8c1d6eb313ca8edce9346b61f942ca4fccaa0649a7</string>
-		<key>installer_item_location</key>
-		<string>apps/GoogleChrome-158.0.8127.108.dmg</string>
-		<key>installer_item_size</key>
-		<integer>282500</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.google.Chrome</string>
-				<key>CFBundleName</key>
-				<string>Chrome</string>
-				<key>CFBundleShortVersionString</key>
-				<string>158.0.8127.108</string>
-				<key>CFBundleVersion</key>
-				<string>8127.108</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/Google Chrome.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Google Chrome.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>GoogleChrome</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>158.0.8127.108</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
 		<key>category</key>
 		<string>Utilities</string>
 		<key>description</key>
@@ -16770,126 +16708,6 @@ fi
 	<dict>
 		<key>autoremove</key>
 		<false/>
-		<key>blocking_applications</key>
-		<array>
-			<string>Visual Studio Code.app</string>
-		</array>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Visual Studio Code is a lightweight but powerful source code editor which runs on your desktop and is available for Windows, macOS and Linux.</string>
-		<key>developer</key>
-		<string>Microsoft</string>
-		<key>display_name</key>
-		<string>Visual Studio Code</string>
-		<key>installed_size</key>
-		<integer>995867</integer>
-		<key>installer_item_hash</key>
-		<string>a48c4eefc154c004f7d81f35b7f232980d53aef53226e253818fe09eb2438012</string>
-		<key>installer_item_location</key>
-		<string>apps/Visual Studio Code-1.149.0.pkg</string>
-		<key>installer_item_size</key>
-		<integer>373074</integer>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleShortVersionString</key>
-				<string>1.149.0</string>
-				<key>path</key>
-				<string>/Applications/Visual Studio Code.app</string>
-				<key>type</key>
-				<string>application</string>
-			</dict>
-		</array>
-		<key>name</key>
-		<string>Visual Studio Code</string>
-		<key>postinstall_script</key>
-		<string>#!/bin/bash
-
-# Script to change ownership of the .vscode directory in each user's home directory
-
-# Exit Codes
-# 0: Success
-# 95: Not running as root
-
-# Variables
-LOG_PROCESS="fix_vscode_ownership"
-
-#Functions
-writeLog() {
-    # Write to system log
-    /usr/bin/logger -is -t "${LOG_PROCESS}" "[${LOG_PROCESS}] ${1}"
-}
-
-root_check() {
-    if [[ "$(/usr/bin/id -u)" != "0" ]] ; then
-        writeLog "${LOG_PROCESS} MUST run as root..."
-        exit 95
-    fi
-}
-
-main() {
-    # Get a list of all user directories in /Users, excluding some directories
-    for USER in $(/usr/bin/dscl . -list /Users UniqueID | /usr/bin/awk '$2 &gt; 500 { print $1 }'); do
-        
-        # Define the user's home directory
-        USER_DIR=$(/usr/bin/dscl . -read "/Users/${USER}" NFSHomeDirectory | awk '{print $2}')
-
-        # Define the .vscode directory path for this user
-        VSCODE_DIR="${USER_DIR}/.vscode"
-
-        # Check if the .vscode directory exists
-        if [[ -d "${VSCODE_DIR}" ]]; then
-            writeLog "Changing ownership of ${VSCODE_DIR} to ${USER}"
-            /usr/sbin/chown -R "${USER}":staff "${VSCODE_DIR}"
-        else
-            writeLog "Skipping: No .vscode directory found for ${USER}"
-        fi
-
-        # Define the Code directory path for this user
-        VSCODE_LIB_DIR="${USER_DIR}/Library/Application Support/Code"
-        
-        # Check if the Code directory exists
-        if [[ -d "${VSCODE_LIB_DIR}" ]]; then
-            writeLog "Changing ownership of ${VSCODE_LIB_DIR} to ${USER}"
-            /usr/sbin/chown -R "${USER}":staff "${VSCODE_LIB_DIR}"
-        else
-            writeLog "Skipping: No Code directory found for ${USER}"
-        fi
-    done
-}
-
-# Main
-root_check
-main
-writeLog "${LOG_PROCESS} complete."
-
-exit 0</string>
-		<key>receipts</key>
-		<array>
-			<dict>
-				<key>installed_size</key>
-				<integer>995867</integer>
-				<key>packageid</key>
-				<string>com.microsoft.VSCode</string>
-				<key>version</key>
-				<string>1.149.0</string>
-			</dict>
-		</array>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>removepackages</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>1.149.0</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
 		<key>catalogs</key>
 		<array>
 			<string>testing</string>
@@ -17134,6 +16952,126 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>116.0.5845.96</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>blocking_applications</key>
+		<array>
+			<string>Visual Studio Code.app</string>
+		</array>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Visual Studio Code is a lightweight but powerful source code editor which runs on your desktop and is available for Windows, macOS and Linux.</string>
+		<key>developer</key>
+		<string>Microsoft</string>
+		<key>display_name</key>
+		<string>Visual Studio Code</string>
+		<key>installed_size</key>
+		<integer>946917</integer>
+		<key>installer_item_hash</key>
+		<string>87fbead5435ee0e0784761691b55675a90871145e8ad2e82e610ed735c749d14</string>
+		<key>installer_item_location</key>
+		<string>apps/Visual Studio Code-1.150.0.pkg</string>
+		<key>installer_item_size</key>
+		<integer>343026</integer>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleShortVersionString</key>
+				<string>1.150.0</string>
+				<key>path</key>
+				<string>/Applications/Visual Studio Code.app</string>
+				<key>type</key>
+				<string>application</string>
+			</dict>
+		</array>
+		<key>name</key>
+		<string>Visual Studio Code</string>
+		<key>postinstall_script</key>
+		<string>#!/bin/bash
+
+# Script to change ownership of the .vscode directory in each user's home directory
+
+# Exit Codes
+# 0: Success
+# 95: Not running as root
+
+# Variables
+LOG_PROCESS="fix_vscode_ownership"
+
+#Functions
+writeLog() {
+    # Write to system log
+    /usr/bin/logger -is -t "${LOG_PROCESS}" "[${LOG_PROCESS}] ${1}"
+}
+
+root_check() {
+    if [[ "$(/usr/bin/id -u)" != "0" ]] ; then
+        writeLog "${LOG_PROCESS} MUST run as root..."
+        exit 95
+    fi
+}
+
+main() {
+    # Get a list of all user directories in /Users, excluding some directories
+    for USER in $(/usr/bin/dscl . -list /Users UniqueID | /usr/bin/awk '$2 &gt; 500 { print $1 }'); do
+        
+        # Define the user's home directory
+        USER_DIR=$(/usr/bin/dscl . -read "/Users/${USER}" NFSHomeDirectory | awk '{print $2}')
+
+        # Define the .vscode directory path for this user
+        VSCODE_DIR="${USER_DIR}/.vscode"
+
+        # Check if the .vscode directory exists
+        if [[ -d "${VSCODE_DIR}" ]]; then
+            writeLog "Changing ownership of ${VSCODE_DIR} to ${USER}"
+            /usr/sbin/chown -R "${USER}":staff "${VSCODE_DIR}"
+        else
+            writeLog "Skipping: No .vscode directory found for ${USER}"
+        fi
+
+        # Define the Code directory path for this user
+        VSCODE_LIB_DIR="${USER_DIR}/Library/Application Support/Code"
+        
+        # Check if the Code directory exists
+        if [[ -d "${VSCODE_LIB_DIR}" ]]; then
+            writeLog "Changing ownership of ${VSCODE_LIB_DIR} to ${USER}"
+            /usr/sbin/chown -R "${USER}":staff "${VSCODE_LIB_DIR}"
+        else
+            writeLog "Skipping: No Code directory found for ${USER}"
+        fi
+    done
+}
+
+# Main
+root_check
+main
+writeLog "${LOG_PROCESS} complete."
+
+exit 0</string>
+		<key>receipts</key>
+		<array>
+			<dict>
+				<key>installed_size</key>
+				<integer>946917</integer>
+				<key>packageid</key>
+				<string>com.microsoft.VSCode</string>
+				<key>version</key>
+				<string>1.150.0</string>
+			</dict>
+		</array>
+		<key>unattended_install</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>removepackages</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>1.150.0</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -17405,70 +17343,6 @@ exit 0</string>
 		<key>catalogs</key>
 		<array>
 			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Mozilla Firefox is a free and open source web browser.</string>
-		<key>display_name</key>
-		<string>Mozilla Firefox</string>
-		<key>installer_item_hash</key>
-		<string>ca0d765e5c4bbf95015aafedafcbfb3a5dfd610cbf3287d84f84e82812e48956</string>
-		<key>installer_item_location</key>
-		<string>apps/firefox/Firefox-161.0.1.dmg</string>
-		<key>installer_item_size</key>
-		<integer>163072</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>org.mozilla.firefox</string>
-				<key>CFBundleName</key>
-				<string>Firefox</string>
-				<key>CFBundleShortVersionString</key>
-				<string>161.0.1</string>
-				<key>CFBundleVersion</key>
-				<string>16126.11.30</string>
-				<key>minosversion</key>
-				<string>10.15.0</string>
-				<key>path</key>
-				<string>/Applications/Firefox.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>mode</key>
-				<string>ug+w,o-w</string>
-				<key>source_item</key>
-				<string>Firefox.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>10.15.0</string>
-		<key>name</key>
-		<string>Firefox</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>161.0.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
 			<string>development</string>
 		</array>
 		<key>description</key>
@@ -17655,6 +17529,72 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>1.31.0</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.</string>
+		<key>developer</key>
+		<string>Zed Industries, Inc.</string>
+		<key>display_name</key>
+		<string>Zed</string>
+		<key>installer_item_hash</key>
+		<string>93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae</string>
+		<key>installer_item_location</key>
+		<string>apps/Zed/Zed-1.32.0.dmg</string>
+		<key>installer_item_size</key>
+		<integer>88829</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>dev.zed.Zed</string>
+				<key>CFBundleName</key>
+				<string>Zed</string>
+				<key>CFBundleShortVersionString</key>
+				<string>1.32.0</string>
+				<key>CFBundleVersion</key>
+				<string>20261209.153206</string>
+				<key>minosversion</key>
+				<string>12.0</string>
+				<key>path</key>
+				<string>/Applications/Zed.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Zed.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>12.0</string>
+		<key>name</key>
+		<string>Zed</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>unattended_uninstall</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>1.32.0</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -35146,24 +35086,24 @@ exit 0</string>
 		<key>display_name</key>
 		<string>claude code</string>
 		<key>installed_size</key>
-		<integer>300073</integer>
+		<integer>306341</integer>
 		<key>installer_item_hash</key>
-		<string>390b6b5f92c202d040461d4a80f0d08906cb855f1fac5f7208bb92461b4f6aad</string>
+		<string>134c7f1d4a5aef94f8fd699a9fbad66e82d41ea7227fa116633174aa4f556c33</string>
 		<key>installer_item_location</key>
-		<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.339.pkg</string>
+		<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.341.pkg</string>
 		<key>installer_item_size</key>
-		<integer>137880</integer>
+		<integer>139919</integer>
 		<key>name</key>
 		<string>ClaudeCode</string>
 		<key>receipts</key>
 		<array>
 			<dict>
 				<key>installed_size</key>
-				<integer>300073</integer>
+				<integer>306341</integer>
 				<key>packageid</key>
 				<string>com.github.autopkg.ClaudeCode</string>
 				<key>version</key>
-				<string>2.1.339</string>
+				<string>2.1.341</string>
 			</dict>
 		</array>
 		<key>supported_architectures</key>
@@ -35179,7 +35119,7 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.1.339</string>
+		<string>2.1.341</string>
 		<key>version_script</key>
 		<string>#!/bin/sh
 /usr/local/bin/claude --version | /usr/bin/grep -oE '[0-9]+(\.[0-9]+)+'</string>
@@ -38411,6 +38351,72 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Claude</string>
 		<key>installer_item_hash</key>
+		<string>84263bddd31f120e914754bd47b12dca5529243414b954c85403503f30436f57</string>
+		<key>installer_item_location</key>
+		<string>apps/Claude/Claude-18.57950.2.dmg</string>
+		<key>installer_item_size</key>
+		<integer>445128</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.anthropic.claudefordesktop</string>
+				<key>CFBundleName</key>
+				<string>Claude</string>
+				<key>CFBundleShortVersionString</key>
+				<string>18.57950.2</string>
+				<key>CFBundleVersion</key>
+				<string>18.57950.2</string>
+				<key>minosversion</key>
+				<string>13.0</string>
+				<key>path</key>
+				<string>/Applications/Claude.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Claude.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>13.0</string>
+		<key>name</key>
+		<string>Claude</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>unattended_uninstall</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>18.57950.2</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Your AI partner on desktop. Fast, focused, and designed for deep work.</string>
+		<key>developer</key>
+		<string>Anthropic PBC</string>
+		<key>display_name</key>
+		<string>Claude</string>
+		<key>installer_item_hash</key>
 		<string>1e38f3d8a47e2e072cd8e63d887a45ca86eb4700e6fb786d40c322203e7ef8f1</string>
 		<key>installer_item_location</key>
 		<string>apps/Claude/Claude-1.46388.4.dmg</string>
@@ -41279,72 +41285,6 @@ exit 0</string>
 			<string>testing</string>
 		</array>
 		<key>description</key>
-		<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
-		<key>developer</key>
-		<string>OpenAI</string>
-		<key>display_name</key>
-		<string>Codex</string>
-		<key>installer_item_hash</key>
-		<string>38b06e83cbe7e4bd918c7127ebe20fb2fce9bd6de4a103727769544bfb6fe9d4</string>
-		<key>installer_item_location</key>
-		<string>apps/Codex/Codex-26.1201.41126.dmg</string>
-		<key>installer_item_size</key>
-		<integer>508794</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.openai.codex</string>
-				<key>CFBundleName</key>
-				<string>ChatGPT</string>
-				<key>CFBundleShortVersionString</key>
-				<string>26.1201.41126</string>
-				<key>CFBundleVersion</key>
-				<string>33981</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/ChatGPT.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>ChatGPT.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Codex</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>26.1201.41126</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
 		<string> </string>
 		<key>developer</key>
 		<string>JetBrains s.r.o.</string>
@@ -41466,6 +41406,72 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>158.1.100.62</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>category</key>
+		<string>Browsers</string>
+		<key>description</key>
+		<string>The new Brave browser blocks ads and trackers that slow you down and invade your privacy. Discover a new way of thinking about how the web can work.</string>
+		<key>developer</key>
+		<string>Brave Software Inc.</string>
+		<key>display_name</key>
+		<string>Brave Browser</string>
+		<key>installer_item_hash</key>
+		<string>d44cd8b2459440271b53c8db8f01e68a20aa71c7ff6c5125c7c95b5d604a46d2</string>
+		<key>installer_item_location</key>
+		<string>apps/Brave/Brave-159.1.101.63.dmg</string>
+		<key>installer_item_size</key>
+		<integer>363054</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.brave.Browser</string>
+				<key>CFBundleName</key>
+				<string>Brave</string>
+				<key>CFBundleShortVersionString</key>
+				<string>159.1.101.63</string>
+				<key>CFBundleVersion</key>
+				<string>201.63</string>
+				<key>minosversion</key>
+				<string>13.0</string>
+				<key>path</key>
+				<string>/Applications/Brave Browser.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Brave Browser.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>13.0</string>
+		<key>name</key>
+		<string>Brave</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>159.1.101.63</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -60158,87 +60164,6 @@ Designed for theatre, live events, concerts and immersive experiences.</string>
 		<true/>
 		<key>version</key>
 		<string>0.102.0</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>blocking_applications</key>
-		<array>
-			<string>NordVPN.app</string>
-			<string>NordVPNLauncher Sideload.app</string>
-		</array>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Get the fastest VPN in the world and enjoy a smooth, safe, and private connection on your Mac. NordVPN’s easy-to-use app will protect all your connected devices from snoopers tracking what you do online.
-
-Even if you think you have nothing to hide — no one likes to be watched. That’s why you need a VPN to protect your privacy and keep your online data safe.</string>
-		<key>developer</key>
-		<string>Nordvpn S.A.</string>
-		<key>display_name</key>
-		<string>NordVPN</string>
-		<key>installed_size</key>
-		<integer>516137</integer>
-		<key>installer_item_hash</key>
-		<string>c349f6c16cb5b58ae4e5ba73d23c868010cb90240b5e8e3eecb12838abc44abd</string>
-		<key>installer_item_location</key>
-		<string>apps/NordVPN/NordVPN-10.17.0.dmg</string>
-		<key>installer_item_size</key>
-		<integer>258319</integer>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.nordvpn.macos</string>
-				<key>CFBundleName</key>
-				<string>NordVPN</string>
-				<key>CFBundleShortVersionString</key>
-				<string>10.17.0</string>
-				<key>CFBundleVersion</key>
-				<string>385</string>
-				<key>minosversion</key>
-				<string>14.0</string>
-				<key>path</key>
-				<string>/Applications/NordVPN.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>14.0</string>
-		<key>name</key>
-		<string>NordVPN</string>
-		<key>postuninstall_script</key>
-		<string>#!/bin/bash
-#
-launchctl unload /Library/LaunchDaemons/com.nordvpn.macos.helper.plist
-#
-rm /Library/LaunchDaemons/com.nordvpn.macos.helper.plist</string>
-		<key>receipts</key>
-		<array>
-			<dict>
-				<key>installed_size</key>
-				<integer>516137</integer>
-				<key>packageid</key>
-				<string>com.nordvpn.macos</string>
-				<key>version</key>
-				<string>10.17.0</string>
-			</dict>
-		</array>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>removepackages</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>10.17.0</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>

@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-03T06:14:54Z</date>
+		<date>2026-12-10T06:12:25Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -30,18 +30,18 @@
 	<key>display_name</key>
 	<string>Visual Studio Code</string>
 	<key>installed_size</key>
-	<integer>995867</integer>
+	<integer>946917</integer>
 	<key>installer_item_hash</key>
-	<string>a48c4eefc154c004f7d81f35b7f232980d53aef53226e253818fe09eb2438012</string>
+	<string>87fbead5435ee0e0784761691b55675a90871145e8ad2e82e610ed735c749d14</string>
 	<key>installer_item_location</key>
-	<string>apps/Visual Studio Code-1.149.0.pkg</string>
+	<string>apps/Visual Studio Code-1.150.0.pkg</string>
 	<key>installer_item_size</key>
-	<integer>373074</integer>
+	<integer>343026</integer>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleShortVersionString</key>
-			<string>1.149.0</string>
+			<string>1.150.0</string>
 			<key>path</key>
 			<string>/Applications/Visual Studio Code.app</string>
 			<key>type</key>
@@ -116,11 +116,11 @@ exit 0</string>
 	<array>
 		<dict>
 			<key>installed_size</key>
-			<integer>995867</integer>
+			<integer>946917</integer>
 			<key>packageid</key>
 			<string>com.microsoft.VSCode</string>
 			<key>version</key>
-			<string>1.149.0</string>
+			<string>1.150.0</string>
 		</dict>
 	</array>
 	<key>unattended_install</key>
@@ -130,6 +130,6 @@ exit 0</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>1.149.0</string>
+	<string>1.150.0</string>
 </dict>
 </plist>

@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-05T06:01:04Z</date>
+		<date>2026-12-10T06:13:57Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
+	<string>Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.</string>
 	<key>developer</key>
-	<string>OpenAI</string>
+	<string>Zed Industries, Inc.</string>
 	<key>display_name</key>
-	<string>Codex</string>
+	<string>Zed</string>
 	<key>installer_item_hash</key>
-	<string>38b06e83cbe7e4bd918c7127ebe20fb2fce9bd6de4a103727769544bfb6fe9d4</string>
+	<string>93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae</string>
 	<key>installer_item_location</key>
-	<string>apps/Codex/Codex-26.1201.41126.dmg</string>
+	<string>apps/Zed/Zed-1.32.0.dmg</string>
 	<key>installer_item_size</key>
-	<integer>508794</integer>
+	<integer>88829</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.openai.codex</string>
+			<string>dev.zed.Zed</string>
 			<key>CFBundleName</key>
-			<string>ChatGPT</string>
+			<string>Zed</string>
 			<key>CFBundleShortVersionString</key>
-			<string>26.1201.41126</string>
+			<string>1.32.0</string>
 			<key>CFBundleVersion</key>
-			<string>33981</string>
+			<string>20261209.153206</string>
 			<key>minosversion</key>
-			<string>13.0</string>
+			<string>12.0</string>
 			<key>path</key>
-			<string>/Applications/ChatGPT.app</string>
+			<string>/Applications/Zed.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,13 +60,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>ChatGPT.app</string>
+			<string>Zed.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>13.0</string>
+	<string>12.0</string>
 	<key>name</key>
-	<string>Codex</string>
+	<string>Zed</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>unattended_uninstall</key>
@@ -76,6 +76,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>26.1201.41126</string>
+	<string>1.32.0</string>
 </dict>
 </plist>
