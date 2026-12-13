@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-09T05:59:47Z</date>
+		<date>2026-12-11T06:00:57Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -26,11 +26,11 @@
 	<key>display_name</key>
 	<string>Codex</string>
 	<key>installer_item_hash</key>
-	<string>7a4001164b44a18745fbb33b655185ba8f3aad7316d3695c5e1f6de291ededa3</string>
+	<string>97447be39f393f6de12fac527e36446e3552bd163063997526491f79664fcebb</string>
 	<key>installer_item_location</key>
-	<string>apps/Codex/Codex-26.1204.51411.dmg</string>
+	<string>apps/Codex/Codex-26.1209.21633.dmg</string>
 	<key>installer_item_size</key>
-	<integer>523270</integer>
+	<integer>544062</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
@@ -41,9 +41,9 @@
 			<key>CFBundleName</key>
 			<string>ChatGPT</string>
 			<key>CFBundleShortVersionString</key>
-			<string>26.1204.51411</string>
+			<string>26.1209.21633</string>
 			<key>CFBundleVersion</key>
-			<string>36969</string>
+			<string>38623</string>
 			<key>minosversion</key>
 			<string>13.0</string>
 			<key>path</key>
@@ -76,6 +76,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>26.1204.51411</string>
+	<string>26.1209.21633</string>
 </dict>
 </plist>
