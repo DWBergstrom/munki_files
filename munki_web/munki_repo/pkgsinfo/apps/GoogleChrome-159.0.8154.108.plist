@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-11-22T03:56:46Z</date>
+		<date>2026-12-16T06:07:14Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,36 +20,36 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>The home of Raspberry Pi Imager, a user-friendly tool for creating bootable media for Raspberry Pi devices.</string>
-	<key>developer</key>
-	<string>Floris Bos</string>
+	<string>Chrome is a fast, simple, and secure web browser, built for the modern web.</string>
 	<key>display_name</key>
-	<string>Raspberry Pi Imager</string>
+	<string>Google Chrome</string>
 	<key>installer_item_hash</key>
-	<string>15b1a94c712c0032750855653c2bf129dceb401329fbce0a83d7cf05dc58a421</string>
+	<string>345782104c1b9a06dc47c2d106850ad7b42e9ffe8575b99f0dd275ab21f7c0ae</string>
 	<key>installer_item_location</key>
-	<string>apps/Raspberry Pi Imager/Raspberry Pi Imager-2.0.12-v2.0.12.dmg</string>
+	<string>apps/GoogleChrome-159.0.8154.108.dmg</string>
 	<key>installer_item_size</key>
-	<integer>35751</integer>
+	<integer>284183</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.raspberrypi.rpi-imager</string>
+			<string>com.google.Chrome</string>
 			<key>CFBundleName</key>
-			<string>Raspberry Pi Imager</string>
+			<string>Chrome</string>
 			<key>CFBundleShortVersionString</key>
-			<string>v2.0.12</string>
+			<string>159.0.8154.108</string>
 			<key>CFBundleVersion</key>
-			<string>v2.0.12</string>
+			<string>8154.108</string>
+			<key>minosversion</key>
+			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/Raspberry Pi Imager.app</string>
+			<string>/Applications/Google Chrome.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
-			<string>CFBundleVersion</string>
+			<string>CFBundleShortVersionString</string>
 		</dict>
 	</array>
 	<key>items_to_copy</key>
@@ -58,11 +58,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Raspberry Pi Imager.app</string>
+			<string>Google Chrome.app</string>
 		</dict>
 	</array>
+	<key>minimum_os_version</key>
+	<string>13.0</string>
 	<key>name</key>
-	<string>Raspberry Pi Imager</string>
+	<string>GoogleChrome</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>uninstall_method</key>
@@ -70,6 +72,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>v2.0.12</string>
+	<string>159.0.8154.108</string>
 </dict>
 </plist>

@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-08T06:03:39Z</date>
+		<date>2026-12-16T06:05:49Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Chrome-like keyword search for Safari.</string>
+	<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
 	<key>developer</key>
-	<string>Duck Duck Go</string>
+	<string>Primate Labs</string>
 	<key>display_name</key>
-	<string>DuckDuckGo</string>
+	<string>Geekbench 6</string>
 	<key>installer_item_hash</key>
-	<string>e11681fa5a97f95afdcd6dcb45bc3e1cef4cd4079593a6205dfc1271bc493041</string>
+	<string>739dea4f394a2c684f8dccd4670489cec497720392d9ff0c66181db144cfddda</string>
 	<key>installer_item_location</key>
-	<string>apps/DuckDuckGo/DuckDuckGo-1.219.0.dmg</string>
+	<string>apps/Geekbench6/Geekbench6-6.7.3.dmg</string>
 	<key>installer_item_size</key>
-	<integer>172572</integer>
+	<integer>305681</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.duckduckgo.macos.browser</string>
+			<string>com.primatelabs.Geekbench6</string>
 			<key>CFBundleName</key>
-			<string>DuckDuckGo</string>
+			<string>Geekbench 6</string>
 			<key>CFBundleShortVersionString</key>
-			<string>1.219.0</string>
+			<string>6.7.3</string>
 			<key>CFBundleVersion</key>
-			<string>895</string>
+			<string>603645</string>
 			<key>minosversion</key>
-			<string>12.3</string>
+			<string>11.0.0</string>
 			<key>path</key>
-			<string>/Applications/DuckDuckGo.app</string>
+			<string>/Applications/Geekbench 6.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,20 +60,22 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>DuckDuckGo.app</string>
+			<string>Geekbench 6.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>12.3</string>
+	<string>11.0.0</string>
 	<key>name</key>
-	<string>DuckDuckGo</string>
+	<string>Geekbench6</string>
 	<key>unattended_install</key>
+	<true/>
+	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>1.219.0</string>
+	<string>6.7.3</string>
 </dict>
 </plist>

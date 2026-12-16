@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-11T06:00:57Z</date>
+		<date>2026-12-16T06:04:43Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,32 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
-	<key>developer</key>
-	<string>OpenAI</string>
+	<string>Mozilla Firefox is a free and open source web browser.</string>
 	<key>display_name</key>
-	<string>Codex</string>
+	<string>Mozilla Firefox</string>
 	<key>installer_item_hash</key>
-	<string>97447be39f393f6de12fac527e36446e3552bd163063997526491f79664fcebb</string>
+	<string>f992f44077efb801d011b7930d8767683281653d1b7ca8c17c0e8251c2b65835</string>
 	<key>installer_item_location</key>
-	<string>apps/Codex/Codex-26.1209.21633.dmg</string>
+	<string>apps/firefox/Firefox-162.0.1.dmg</string>
 	<key>installer_item_size</key>
-	<integer>544062</integer>
+	<integer>164853</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.openai.codex</string>
+			<string>org.mozilla.firefox</string>
 			<key>CFBundleName</key>
-			<string>ChatGPT</string>
+			<string>Firefox</string>
 			<key>CFBundleShortVersionString</key>
-			<string>26.1209.21633</string>
+			<string>162.0.1</string>
 			<key>CFBundleVersion</key>
-			<string>38623</string>
+			<string>16226.12.14</string>
 			<key>minosversion</key>
-			<string>13.0</string>
+			<string>10.15.0</string>
 			<key>path</key>
-			<string>/Applications/ChatGPT.app</string>
+			<string>/Applications/Firefox.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -59,23 +57,23 @@
 		<dict>
 			<key>destination_path</key>
 			<string>/Applications</string>
+			<key>mode</key>
+			<string>ug+w,o-w</string>
 			<key>source_item</key>
-			<string>ChatGPT.app</string>
+			<string>Firefox.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>13.0</string>
+	<string>10.15.0</string>
 	<key>name</key>
-	<string>Codex</string>
+	<string>Firefox</string>
 	<key>unattended_install</key>
-	<true/>
-	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>26.1209.21633</string>
+	<string>162.0.1</string>
 </dict>
 </plist>

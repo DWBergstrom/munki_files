@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-03T06:10:18Z</date>
+		<date>2026-12-16T06:12:01Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,36 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string> </string>
+	<string>Supercharged productivity
+
+Raycast is a blazingly fast, totally extendable launcher. It lets you complete tasks, calculate, share common links, and much more.</string>
 	<key>developer</key>
-	<string>RIDDLE QUIET VENTURES, LLC</string>
+	<string>Raycast Technologies Inc</string>
 	<key>display_name</key>
-	<string>Signal Desktop</string>
+	<string>Raycast</string>
 	<key>installer_item_hash</key>
-	<string>bbffbfca7077a358223444b37c80af38aac65128491ae188d3952e3a2c47a99a</string>
+	<string>51bd5688ad77742948873172a5382f8d250e24ba1e50c4a8c512a1aee0579ac3</string>
 	<key>installer_item_location</key>
-	<string>apps/Signal/signal-desktop-mac-universal-8.37.0.dmg</string>
+	<string>apps/Raycast/Raycast-2.17.1.0.dmg</string>
 	<key>installer_item_size</key>
-	<integer>263187</integer>
+	<integer>165408</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.whispersystems.signal-desktop</string>
+			<string>com.raycast.macos</string>
 			<key>CFBundleName</key>
-			<string>Signal</string>
+			<string>Raycast</string>
 			<key>CFBundleShortVersionString</key>
-			<string>8.37.0</string>
+			<string>2.17.1.0</string>
 			<key>CFBundleVersion</key>
-			<string>1</string>
+			<string>0</string>
 			<key>minosversion</key>
-			<string>13.0</string>
+			<string>26.0</string>
 			<key>path</key>
-			<string>/Applications/Signal.app</string>
+			<string>/Applications/Raycast.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,20 +62,22 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Signal.app</string>
+			<string>Raycast.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>13.0</string>
+	<string>26.0</string>
 	<key>name</key>
-	<string>Signal_Desktop</string>
+	<string>Raycast</string>
 	<key>unattended_install</key>
+	<true/>
+	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>8.37.0</string>
+	<string>2.17.1.0</string>
 </dict>
 </plist>
