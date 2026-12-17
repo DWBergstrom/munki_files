@@ -13504,78 +13504,6 @@ fi</string>
 		<key>catalogs</key>
 		<array>
 			<string>testing</string>
-		</array>
-		<key>category</key>
-		<string>Software</string>
-		<key>description</key>
-		<string>Oracle VM VirtualBox is a free and open-source hypervisor for x86 computers currently being developed by Oracle Corporation.</string>
-		<key>developer</key>
-		<string>Oracle Corporation</string>
-		<key>display_name</key>
-		<string>VirtualBox</string>
-		<key>installed_size</key>
-		<integer>284639</integer>
-		<key>installer_item_hash</key>
-		<string>8ef68977c21eb94d82f0d05306d79dc2141ac2b94dcb050594fa1bc518d56a8c</string>
-		<key>installer_item_location</key>
-		<string>apps/VirtualBox-7.2.22.dmg</string>
-		<key>installer_item_size</key>
-		<integer>146685</integer>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>org.virtualbox.app.VirtualBox</string>
-				<key>CFBundleName</key>
-				<string>VirtualBox</string>
-				<key>CFBundleShortVersionString</key>
-				<string>7.2.22</string>
-				<key>CFBundleVersion</key>
-				<string>7.2.22</string>
-				<key>path</key>
-				<string>/Applications/VirtualBox.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>name</key>
-		<string>VirtualBox</string>
-		<key>receipts</key>
-		<array>
-			<dict>
-				<key>installed_size</key>
-				<integer>284632</integer>
-				<key>packageid</key>
-				<string>org.virtualbox.pkg.virtualbox</string>
-				<key>version</key>
-				<string>7.2.22</string>
-			</dict>
-			<dict>
-				<key>installed_size</key>
-				<integer>7</integer>
-				<key>packageid</key>
-				<string>org.virtualbox.pkg.virtualboxcli</string>
-				<key>version</key>
-				<string>7.2.22</string>
-			</dict>
-		</array>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>removepackages</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>7.2.22</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
 			<string>development</string>
 		</array>
 		<key>description</key>
@@ -14968,68 +14896,6 @@ LOGGED_IN_USER=$(/usr/bin/stat -f%Su /dev/console);
 		<true/>
 		<key>version</key>
 		<string>3.6.11</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Chrome is a fast, simple, and secure web browser, built for the modern web.</string>
-		<key>display_name</key>
-		<string>Google Chrome</string>
-		<key>installer_item_hash</key>
-		<string>6a061f8d62883d5a57366fa40be27493c03d0060aa4bf0371f581a4c3cae135d</string>
-		<key>installer_item_location</key>
-		<string>apps/GoogleChrome-159.0.8154.59.dmg</string>
-		<key>installer_item_size</key>
-		<integer>283996</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.google.Chrome</string>
-				<key>CFBundleName</key>
-				<string>Chrome</string>
-				<key>CFBundleShortVersionString</key>
-				<string>159.0.8154.59</string>
-				<key>CFBundleVersion</key>
-				<string>8154.59</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/Google Chrome.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Google Chrome.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>GoogleChrome</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>159.0.8154.59</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -17090,126 +16956,6 @@ exit 0</string>
 	<dict>
 		<key>autoremove</key>
 		<false/>
-		<key>blocking_applications</key>
-		<array>
-			<string>Visual Studio Code.app</string>
-		</array>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Visual Studio Code is a lightweight but powerful source code editor which runs on your desktop and is available for Windows, macOS and Linux.</string>
-		<key>developer</key>
-		<string>Microsoft</string>
-		<key>display_name</key>
-		<string>Visual Studio Code</string>
-		<key>installed_size</key>
-		<integer>946917</integer>
-		<key>installer_item_hash</key>
-		<string>87fbead5435ee0e0784761691b55675a90871145e8ad2e82e610ed735c749d14</string>
-		<key>installer_item_location</key>
-		<string>apps/Visual Studio Code-1.150.0.pkg</string>
-		<key>installer_item_size</key>
-		<integer>343026</integer>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleShortVersionString</key>
-				<string>1.150.0</string>
-				<key>path</key>
-				<string>/Applications/Visual Studio Code.app</string>
-				<key>type</key>
-				<string>application</string>
-			</dict>
-		</array>
-		<key>name</key>
-		<string>Visual Studio Code</string>
-		<key>postinstall_script</key>
-		<string>#!/bin/bash
-
-# Script to change ownership of the .vscode directory in each user's home directory
-
-# Exit Codes
-# 0: Success
-# 95: Not running as root
-
-# Variables
-LOG_PROCESS="fix_vscode_ownership"
-
-#Functions
-writeLog() {
-    # Write to system log
-    /usr/bin/logger -is -t "${LOG_PROCESS}" "[${LOG_PROCESS}] ${1}"
-}
-
-root_check() {
-    if [[ "$(/usr/bin/id -u)" != "0" ]] ; then
-        writeLog "${LOG_PROCESS} MUST run as root..."
-        exit 95
-    fi
-}
-
-main() {
-    # Get a list of all user directories in /Users, excluding some directories
-    for USER in $(/usr/bin/dscl . -list /Users UniqueID | /usr/bin/awk '$2 &gt; 500 { print $1 }'); do
-        
-        # Define the user's home directory
-        USER_DIR=$(/usr/bin/dscl . -read "/Users/${USER}" NFSHomeDirectory | awk '{print $2}')
-
-        # Define the .vscode directory path for this user
-        VSCODE_DIR="${USER_DIR}/.vscode"
-
-        # Check if the .vscode directory exists
-        if [[ -d "${VSCODE_DIR}" ]]; then
-            writeLog "Changing ownership of ${VSCODE_DIR} to ${USER}"
-            /usr/sbin/chown -R "${USER}":staff "${VSCODE_DIR}"
-        else
-            writeLog "Skipping: No .vscode directory found for ${USER}"
-        fi
-
-        # Define the Code directory path for this user
-        VSCODE_LIB_DIR="${USER_DIR}/Library/Application Support/Code"
-        
-        # Check if the Code directory exists
-        if [[ -d "${VSCODE_LIB_DIR}" ]]; then
-            writeLog "Changing ownership of ${VSCODE_LIB_DIR} to ${USER}"
-            /usr/sbin/chown -R "${USER}":staff "${VSCODE_LIB_DIR}"
-        else
-            writeLog "Skipping: No Code directory found for ${USER}"
-        fi
-    done
-}
-
-# Main
-root_check
-main
-writeLog "${LOG_PROCESS} complete."
-
-exit 0</string>
-		<key>receipts</key>
-		<array>
-			<dict>
-				<key>installed_size</key>
-				<integer>946917</integer>
-				<key>packageid</key>
-				<string>com.microsoft.VSCode</string>
-				<key>version</key>
-				<string>1.150.0</string>
-			</dict>
-		</array>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>removepackages</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>1.150.0</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
 		<key>catalogs</key>
 		<array>
 			<string>testing</string>
@@ -17606,70 +17352,6 @@ exit 0</string>
 			<string>testing</string>
 		</array>
 		<key>description</key>
-		<string>Mozilla Firefox is a free and open source web browser.</string>
-		<key>display_name</key>
-		<string>Mozilla Firefox</string>
-		<key>installer_item_hash</key>
-		<string>5a4df3dcf430831b698bc5ba95a2bf607a05401aab25630223261e382bcdd536</string>
-		<key>installer_item_location</key>
-		<string>apps/firefox/Firefox-162.0.dmg</string>
-		<key>installer_item_size</key>
-		<integer>164676</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>org.mozilla.firefox</string>
-				<key>CFBundleName</key>
-				<string>Firefox</string>
-				<key>CFBundleShortVersionString</key>
-				<string>162.0</string>
-				<key>CFBundleVersion</key>
-				<string>16226.12.2</string>
-				<key>minosversion</key>
-				<string>10.15.0</string>
-				<key>path</key>
-				<string>/Applications/Firefox.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>mode</key>
-				<string>ug+w,o-w</string>
-				<key>source_item</key>
-				<string>Firefox.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>10.15.0</string>
-		<key>name</key>
-		<string>Firefox</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>162.0</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
 		<string>Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.</string>
 		<key>developer</key>
 		<string>Zed Industries, Inc.</string>
@@ -17727,6 +17409,72 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>1.32.0</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.</string>
+		<key>developer</key>
+		<string>Zed Industries, Inc.</string>
+		<key>display_name</key>
+		<string>Zed</string>
+		<key>installer_item_hash</key>
+		<string>5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938</string>
+		<key>installer_item_location</key>
+		<string>apps/Zed/Zed-1.33.0.dmg</string>
+		<key>installer_item_size</key>
+		<integer>93830</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>dev.zed.Zed</string>
+				<key>CFBundleName</key>
+				<string>Zed</string>
+				<key>CFBundleShortVersionString</key>
+				<string>1.33.0</string>
+				<key>CFBundleVersion</key>
+				<string>20261216.153535</string>
+				<key>minosversion</key>
+				<string>12.0</string>
+				<key>path</key>
+				<string>/Applications/Zed.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Zed.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>12.0</string>
+		<key>name</key>
+		<string>Zed</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>unattended_uninstall</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>1.33.0</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -35218,24 +34966,24 @@ exit 0</string>
 		<key>display_name</key>
 		<string>claude code</string>
 		<key>installed_size</key>
-		<integer>317401</integer>
+		<integer>321762</integer>
 		<key>installer_item_hash</key>
-		<string>4e30973c2841f1c6535554bbd187669614afdc45d877d24137a7c49636fee2d7</string>
+		<string>d468b0024efe695a5c5b36bd1a946d0f56ad996c2778431d477c279aa6f8296e</string>
 		<key>installer_item_location</key>
-		<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.347.pkg</string>
+		<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.351.pkg</string>
 		<key>installer_item_size</key>
-		<integer>146045</integer>
+		<integer>148030</integer>
 		<key>name</key>
 		<string>ClaudeCode</string>
 		<key>receipts</key>
 		<array>
 			<dict>
 				<key>installed_size</key>
-				<integer>317401</integer>
+				<integer>321762</integer>
 				<key>packageid</key>
 				<string>com.github.autopkg.ClaudeCode</string>
 				<key>version</key>
-				<string>2.1.347</string>
+				<string>2.1.351</string>
 			</dict>
 		</array>
 		<key>supported_architectures</key>
@@ -35251,7 +34999,7 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.1.347</string>
+		<string>2.1.351</string>
 		<key>version_script</key>
 		<string>#!/bin/sh
 /usr/local/bin/claude --version | /usr/bin/grep -oE '[0-9]+(\.[0-9]+)+'</string>
@@ -38483,72 +38231,6 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Claude</string>
 		<key>installer_item_hash</key>
-		<string>e3e853f08d6dbf89c71ab558f2114ccfbf9e58fda10718c7cb1dccfdcea0e883</string>
-		<key>installer_item_location</key>
-		<string>apps/Claude/Claude-19.9903.1.dmg</string>
-		<key>installer_item_size</key>
-		<integer>448785</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.anthropic.claudefordesktop</string>
-				<key>CFBundleName</key>
-				<string>Claude</string>
-				<key>CFBundleShortVersionString</key>
-				<string>19.9903.1</string>
-				<key>CFBundleVersion</key>
-				<string>19.9903.1</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/Claude.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Claude.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Claude</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>19.9903.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Your AI partner on desktop. Fast, focused, and designed for deep work.</string>
-		<key>developer</key>
-		<string>Anthropic PBC</string>
-		<key>display_name</key>
-		<string>Claude</string>
-		<key>installer_item_hash</key>
 		<string>1e38f3d8a47e2e072cd8e63d887a45ca86eb4700e6fb786d40c322203e7ef8f1</string>
 		<key>installer_item_location</key>
 		<string>apps/Claude/Claude-1.46388.4.dmg</string>
@@ -41291,72 +40973,6 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Codex</string>
 		<key>installer_item_hash</key>
-		<string>867240510ac25e8424639cc9bf11addaf2b933724a0db8bf296eaf805cecd3b9</string>
-		<key>installer_item_location</key>
-		<string>apps/Codex/Codex-26.1212.21740.dmg</string>
-		<key>installer_item_size</key>
-		<integer>567552</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.openai.codex</string>
-				<key>CFBundleName</key>
-				<string>ChatGPT</string>
-				<key>CFBundleShortVersionString</key>
-				<string>26.1212.21740</string>
-				<key>CFBundleVersion</key>
-				<string>41015</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/ChatGPT.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>ChatGPT.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Codex</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>26.1212.21740</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
-		<key>developer</key>
-		<string>OpenAI</string>
-		<key>display_name</key>
-		<string>Codex</string>
-		<key>installer_item_hash</key>
 		<string>91fc4b809c2730b39e57d9adbc6b30c669ef074c900ca28c63a1e0b6fa41268c</string>
 		<key>installer_item_location</key>
 		<string>apps/Codex/Codex-26.803.81509.dmg</string>
@@ -41483,6 +41099,72 @@ exit 0</string>
 			<string>testing</string>
 		</array>
 		<key>description</key>
+		<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
+		<key>developer</key>
+		<string>OpenAI</string>
+		<key>display_name</key>
+		<string>Codex</string>
+		<key>installer_item_hash</key>
+		<string>c506f467fe0a4b02a479dbc160d7e643faf4908a7270e23365e3b05a80e95711</string>
+		<key>installer_item_location</key>
+		<string>apps/Codex/Codex-26.1212.42035.dmg</string>
+		<key>installer_item_size</key>
+		<integer>568357</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.openai.codex</string>
+				<key>CFBundleName</key>
+				<string>ChatGPT</string>
+				<key>CFBundleShortVersionString</key>
+				<string>26.1212.42035</string>
+				<key>CFBundleVersion</key>
+				<string>42895</string>
+				<key>minosversion</key>
+				<string>13.0</string>
+				<key>path</key>
+				<string>/Applications/ChatGPT.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>ChatGPT.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>13.0</string>
+		<key>name</key>
+		<string>Codex</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>unattended_uninstall</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>26.1212.42035</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
 		<string> </string>
 		<key>developer</key>
 		<string>JetBrains s.r.o.</string>
@@ -41538,6 +41220,72 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>2.7.0.48109</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>category</key>
+		<string>Browsers</string>
+		<key>description</key>
+		<string>The new Brave browser blocks ads and trackers that slow you down and invade your privacy. Discover a new way of thinking about how the web can work.</string>
+		<key>developer</key>
+		<string>Brave Software Inc.</string>
+		<key>display_name</key>
+		<string>Brave Browser</string>
+		<key>installer_item_hash</key>
+		<string>f7d080c991d4dcfa1472eefb0b34e1391fe3f2b3e6ea397194993aad237ac2a4</string>
+		<key>installer_item_location</key>
+		<string>apps/Brave/Brave-159.1.101.66.dmg</string>
+		<key>installer_item_size</key>
+		<integer>363034</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.brave.Browser</string>
+				<key>CFBundleName</key>
+				<string>Brave</string>
+				<key>CFBundleShortVersionString</key>
+				<string>159.1.101.66</string>
+				<key>CFBundleVersion</key>
+				<string>201.66</string>
+				<key>minosversion</key>
+				<string>13.0</string>
+				<key>path</key>
+				<string>/Applications/Brave Browser.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Brave Browser.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>13.0</string>
+		<key>name</key>
+		<string>Brave</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>159.1.101.66</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -45124,77 +44872,6 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Rectangle</string>
 		<key>installer_item_hash</key>
-		<string>4dec773a2f550d64147d88e07d987ce8119bdff045f1c6993a9a5eeb9f68496c</string>
-		<key>installer_item_location</key>
-		<string>apps/Rectangle/Rectangle-2.0.5.dmg</string>
-		<key>installer_item_size</key>
-		<integer>4824</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.knollsoft.Rectangle</string>
-				<key>CFBundleName</key>
-				<string>Rectangle</string>
-				<key>CFBundleShortVersionString</key>
-				<string>2.0.5</string>
-				<key>CFBundleVersion</key>
-				<string>112</string>
-				<key>minosversion</key>
-				<string>14.0</string>
-				<key>path</key>
-				<string>/Applications/Rectangle.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Rectangle.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>14.0</string>
-		<key>name</key>
-		<string>Rectangle</string>
-		<key>postuninstall_script</key>
-		<string>#!/bin/bash
-/usr/bin/pkill -9 Rectangle</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>2.0.5</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>blocking_applications</key>
-		<array/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Move and resize windows on macOS with keyboard shortcuts and snap areas.</string>
-		<key>developer</key>
-		<string>Knollsoft</string>
-		<key>display_name</key>
-		<string>Rectangle</string>
-		<key>installer_item_hash</key>
 		<string>139cf4dc8ad8602ec942b72a10d0758b24619196246546bd3fb96f0299d6b8af</string>
 		<key>installer_item_location</key>
 		<string>apps/Rectangle/Rectangle-2.0.6.dmg</string>
@@ -48317,74 +47994,6 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 		<true/>
 		<key>version</key>
 		<string>1.104.25</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Supercharged productivity
-
-Raycast is a blazingly fast, totally extendable launcher. It lets you complete tasks, calculate, share common links, and much more.</string>
-		<key>developer</key>
-		<string>Raycast Technologies Inc</string>
-		<key>display_name</key>
-		<string>Raycast</string>
-		<key>installer_item_hash</key>
-		<string>708fdb9fff408f9d69bb3b5afbd1cf7378b5f79ba99701e864328c5520b4ee48</string>
-		<key>installer_item_location</key>
-		<string>apps/Raycast/Raycast-2.16.2.0.dmg</string>
-		<key>installer_item_size</key>
-		<integer>156345</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.raycast.macos</string>
-				<key>CFBundleName</key>
-				<string>Raycast</string>
-				<key>CFBundleShortVersionString</key>
-				<string>2.16.2.0</string>
-				<key>CFBundleVersion</key>
-				<string>0</string>
-				<key>minosversion</key>
-				<string>26.0</string>
-				<key>path</key>
-				<string>/Applications/Raycast.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Raycast.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>26.0</string>
-		<key>name</key>
-		<string>Raycast</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>2.16.2.0</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -60612,6 +60221,84 @@ rm /Library/LaunchDaemons/com.nordvpn.macos.helper.plist</string>
 		<key>display_name</key>
 		<string>Ollama</string>
 		<key>installer_item_hash</key>
+		<string>60195066ca998e8efb22f3299418375062d580b6cec6fbdb7f1ecc45ebfca756</string>
+		<key>installer_item_location</key>
+		<string>apps/Ollama/Ollama-0.40.23.dmg</string>
+		<key>installer_item_size</key>
+		<integer>236536</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.electron.ollama</string>
+				<key>CFBundleName</key>
+				<string>Ollama</string>
+				<key>CFBundleShortVersionString</key>
+				<string>0.40.23</string>
+				<key>CFBundleVersion</key>
+				<string>0.40.23</string>
+				<key>minosversion</key>
+				<string>14.0</string>
+				<key>path</key>
+				<string>/Applications/Ollama.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Ollama.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>14.0</string>
+		<key>name</key>
+		<string>Ollama</string>
+		<key>postinstall_script</key>
+		<string>#!/bin/bash
+
+# Script built from: https://github.com/ollama/ollama/issues/851#issuecomment-1889808636
+# Please note admin rights are still needed as the file that records whether first time run has completed is located in the Users home folder. see https://github.com/ollama/ollama/issues/6814
+
+# Install Command Line Tools
+if ! [ -f /usr/local/bin/ollama ]; then
+  /usr/bin/touch /usr/local/bin/ollama ; /bin/ln -s -f /Applications/Ollama.app/Contents/Resources/ollama /usr/local/bin/ollama
+fi
+
+exit</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>unattended_uninstall</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>0.40.23</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Get up and running with Llama 3.2, Mistral, Gemma 2, and other large language models.</string>
+		<key>developer</key>
+		<string>Infra Technologies, Inc</string>
+		<key>display_name</key>
+		<string>Ollama</string>
+		<key>installer_item_hash</key>
 		<string>a8fae4d0c6344bebd941d265aa848d95c7b6ba00afa3b4187925e0fd97f9df06</string>
 		<key>installer_item_location</key>
 		<string>apps/Ollama/Ollama-0.40.22.dmg</string>
@@ -60822,11 +60509,11 @@ exit</string>
 		<key>display_name</key>
 		<string>Antigravity</string>
 		<key>installer_item_hash</key>
-		<string>eba32b17df8501ae047a7fc5560827c3a96ea025c6fcf57deedeccda09408f97</string>
+		<string>60356ef7daa07e826567e5f6e6e2408c51acc0d0bdfca0e70996095739382ae4</string>
 		<key>installer_item_location</key>
-		<string>apps/Antigravity/Antigravity-2.41.0.dmg</string>
+		<string>apps/Antigravity/Antigravity-2.41.2.dmg</string>
 		<key>installer_item_size</key>
-		<integer>254549</integer>
+		<integer>252956</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -60837,9 +60524,9 @@ exit</string>
 				<key>CFBundleName</key>
 				<string>Antigravity</string>
 				<key>CFBundleShortVersionString</key>
-				<string>2.41.0</string>
+				<string>2.41.2</string>
 				<key>CFBundleVersion</key>
-				<string>2.41.0</string>
+				<string>2.41.2</string>
 				<key>minosversion</key>
 				<string>13.0</string>
 				<key>path</key>
@@ -60872,271 +60559,7 @@ exit</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.41.0</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>12e60e331c67314835bda76913342d5a1e012a73bfe7c22959b9bb39fd4eb972</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__6.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305626</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>3d35f29e1b5ab467b028f7f7e7c04d2d10f709edabf86010a8d7794147846603</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__17.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>bf28e849fd8f6ee4b8368091c53022e376e575ee6bb0818dbe0a2a6d9574c5a8</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__33.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>2bc159f8317d0058957e3febbade2d323294ab11b036027f6c41b302369a081b</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
+		<string>2.41.2</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -61203,2448 +60626,6 @@ exit</string>
 		<true/>
 		<key>version</key>
 		<string>6.7.3</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>7ce1d689b2da4459d0f36af5a2ae67a3684d70dae446168dbedfbb8d53e43d14</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__31.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>f9ec755b486c5d690661677e58581c5ad07e03193a720c75b926ea59953cc01c</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__15.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>21d48a2d810c5132b20a7f1069fc53eebc0c5dc0a1e3e276ceeff17f265cdff5</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__28.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>136d2930d2977bb6795dc238657df0cf324e0baf13c57c6a3557c6b886680b22</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__4.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305547</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>794555dbace63ad9f6c0a94b4fe171fc21028522cf56cfbbdf21de7fa72e6fac</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__11.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>7331622f6263904239e88d1ec97a132b51b74898ef7eb8851634a63bba20ec43</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__35.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>d95029791475f512cba30ab2bee3066393a119edf7628c8274d82c275916a319</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__37.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>37f375a10db37e2f75e6596edc07c9ba07ae216c9e5e6264ec0b8ce275e2153d</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__2.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>71906072adb789a8755cc10412f31052318f0bb3821cb2f21375a32dda6010d7</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__13.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>a987aac5e5320ecc0891f7d25f03a9e8c687ceacc64359d0931a30b332550f96</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__30.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>5d165e05d3d95f0067790b4cd7bd431ec706886de5f2cb5aa3b113707b749a27</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__29.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>ad129d76f8218f6b40ad943e2deea616424b89322841f62228fb4df46c2eb9ff</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__5.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305558</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>a2754009c5d2f405308320e634b0ff88220d4e4fc3464c494165414a5e92b645</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__14.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305550</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>ead76ea7ffbd18b3fe5a9554c2bf8048c82ffcea72615b493a75c9ffcbeb7fe3</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__16.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305547</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>a9e8819dcae8938e430f99eab7ab1d0dbd43de2278c55e15b62d89e7f1b48c9c</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__7.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>19072ba5865a42884151c834e7b5c3132ab4695489d5aedc2ec5596900381b3f</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__32.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305549</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>41a86e7fa4acbb216c4a235856ab2d1d24aec6f596407d519c69cbba33082807</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__36.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>bf2292f82678a5b5f7bc90b72d5be2eab7a5c13d1a1554f12e4fb472ef150aff</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__12.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305550</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>846fb6f34c4631031a796473c3a0ed50d9e3f42df802174cb8c0e1868f209403</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__3.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>47aad3ac18a0dd7b9208f5875c82e3d4d181d5a863eb5ccabe81141a6bed4378</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__1.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>c3da3304cc3189f93e3e490aec050e02241411a8f16f0e556bbdbd3eb251745d</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__10.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>878fa3a00515b740f609e6f6065fba8ee102a67cd8a855717cf18d87ddc43873</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__34.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>d150551908a82c43df562cc324d0b733e1bdca046e77fdcffed9d7cc658496b3</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__40.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>e927acaf5782b3f564f02f4134946b9f719c62ec352e84d85c243cca07268a45</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__38.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>2d4edf78758d0bbbe39b32fc18160fe216d87514be745d4f4103e61fd25d923c</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__21.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>263150c469c20705102fc4b1f34b8911d6b4ccd50c91ae47a3736f13b3013dfc</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__23.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305554</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>4531a6658448b420b5f2d39bf73e869799ee72da980e10ccabe9c79c5fa4031a</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__27.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>56de71216fea997efa6f04fa37cbf71260c2aeaab02e6008943adf60dd89e4b5</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__18.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305541</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>a7dc35c84473fb667eb550b2edaa39c93d5f776bbe0ad54e4b0ea144de89060d</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__9.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>b5e1037d2a6af1aef18cf267e75f2efb7cf329eae9f7ebe3a2c1bb32975511e6</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__25.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>fd76cd797038d5b8b33c0731a098a9d7772965811ca51a25b36b30eae1140215</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__22.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>f2c8b57be63e63a3179732086869cec401cec6b6c8499db6ba1fb8ee1b1ec6fa</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__39.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>d244585aed2388c4bb296d49235b4e76010044ae8c2379c0cad556a662896ba6</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__20.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>c2db7a78168589c953cd5902366bde42975e90272493f606e06d5f33d495354a</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__8.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>1c7735c3972db195b6b7d239cce22ac9683545f8f02d4f14ee673adaab550671</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__24.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>0a7a1fbe170135a6f13f2d94c5b3320009979791d1449799700da150f9560d4d</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__19.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305627</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
-		<key>developer</key>
-		<string>Primate Labs</string>
-		<key>display_name</key>
-		<string>Geekbench 6</string>
-		<key>installer_item_hash</key>
-		<string>3e814e204b32c4b75708b155f64f72df7d25a794e07fabe9bd063ea62f821f69</string>
-		<key>installer_item_location</key>
-		<string>apps/Geekbench6/Geekbench6-6.7.1__26.dmg</string>
-		<key>installer_item_size</key>
-		<integer>305625</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.primatelabs.Geekbench6</string>
-				<key>CFBundleName</key>
-				<string>Geekbench 6</string>
-				<key>CFBundleShortVersionString</key>
-				<string>6.7.1</string>
-				<key>CFBundleVersion</key>
-				<string>603632</string>
-				<key>minosversion</key>
-				<string>11.0.0</string>
-				<key>path</key>
-				<string>/Applications/Geekbench 6.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Geekbench 6.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>11.0.0</string>
-		<key>name</key>
-		<string>Geekbench6</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>6.7.1</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>

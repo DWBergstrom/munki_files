@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-06-19T04:50:11Z</date>
+		<date>2026-12-17T06:15:25Z</date>
 		<key>munki_version</key>
-		<string>7.0.0.5328</string>
+		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>26.5.1</string>
+		<string>27.2.1</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Geekbench 6, the latest major upgrade to Primate Labs’ easy-to-use cross-platform benchmark, is now available for download. Geekbench 6 allows you to measure your system’s power more accurately than ever before.</string>
+	<string>Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.</string>
 	<key>developer</key>
-	<string>Primate Labs</string>
+	<string>Zed Industries, Inc.</string>
 	<key>display_name</key>
-	<string>Geekbench 6</string>
+	<string>Zed</string>
 	<key>installer_item_hash</key>
-	<string>2d4edf78758d0bbbe39b32fc18160fe216d87514be745d4f4103e61fd25d923c</string>
+	<string>5d80497d046a802b9b9f418a35a3ff6ff31ccb691bcbba4328a8f0168e626938</string>
 	<key>installer_item_location</key>
-	<string>apps/Geekbench6/Geekbench6-6.7.1__21.dmg</string>
+	<string>apps/Zed/Zed-1.33.0.dmg</string>
 	<key>installer_item_size</key>
-	<integer>305627</integer>
+	<integer>93830</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.primatelabs.Geekbench6</string>
+			<string>dev.zed.Zed</string>
 			<key>CFBundleName</key>
-			<string>Geekbench 6</string>
+			<string>Zed</string>
 			<key>CFBundleShortVersionString</key>
-			<string>6.7.1</string>
+			<string>1.33.0</string>
 			<key>CFBundleVersion</key>
-			<string>603632</string>
+			<string>20261216.153535</string>
 			<key>minosversion</key>
-			<string>11.0.0</string>
+			<string>12.0</string>
 			<key>path</key>
-			<string>/Applications/Geekbench 6.app</string>
+			<string>/Applications/Zed.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,13 +60,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Geekbench 6.app</string>
+			<string>Zed.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>11.0.0</string>
+	<string>12.0</string>
 	<key>name</key>
-	<string>Geekbench6</string>
+	<string>Zed</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>unattended_uninstall</key>
@@ -76,6 +76,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>6.7.1</string>
+	<string>1.33.0</string>
 </dict>
 </plist>

@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-15T05:59:27Z</date>
+		<date>2026-12-17T06:00:27Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -26,24 +26,24 @@
 	<key>display_name</key>
 	<string>claude code</string>
 	<key>installed_size</key>
-	<integer>317401</integer>
+	<integer>321762</integer>
 	<key>installer_item_hash</key>
-	<string>4e30973c2841f1c6535554bbd187669614afdc45d877d24137a7c49636fee2d7</string>
+	<string>d468b0024efe695a5c5b36bd1a946d0f56ad996c2778431d477c279aa6f8296e</string>
 	<key>installer_item_location</key>
-	<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.347.pkg</string>
+	<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.351.pkg</string>
 	<key>installer_item_size</key>
-	<integer>146045</integer>
+	<integer>148030</integer>
 	<key>name</key>
 	<string>ClaudeCode</string>
 	<key>receipts</key>
 	<array>
 		<dict>
 			<key>installed_size</key>
-			<integer>317401</integer>
+			<integer>321762</integer>
 			<key>packageid</key>
 			<string>com.github.autopkg.ClaudeCode</string>
 			<key>version</key>
-			<string>2.1.347</string>
+			<string>2.1.351</string>
 		</dict>
 	</array>
 	<key>supported_architectures</key>
@@ -59,7 +59,7 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>2.1.347</string>
+	<string>2.1.351</string>
 	<key>version_script</key>
 	<string>#!/bin/sh
 /usr/local/bin/claude --version | /usr/bin/grep -oE '[0-9]+(\.[0-9]+)+'</string>

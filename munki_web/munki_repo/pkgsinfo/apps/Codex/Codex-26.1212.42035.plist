@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-15T05:55:01Z</date>
+		<date>2026-12-17T06:02:00Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Google's agentic development platform, evolving the IDE into the agent-first era.</string>
+	<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
 	<key>developer</key>
-	<string>Google</string>
+	<string>OpenAI</string>
 	<key>display_name</key>
-	<string>Antigravity</string>
+	<string>Codex</string>
 	<key>installer_item_hash</key>
-	<string>eba32b17df8501ae047a7fc5560827c3a96ea025c6fcf57deedeccda09408f97</string>
+	<string>c506f467fe0a4b02a479dbc160d7e643faf4908a7270e23365e3b05a80e95711</string>
 	<key>installer_item_location</key>
-	<string>apps/Antigravity/Antigravity-2.41.0.dmg</string>
+	<string>apps/Codex/Codex-26.1212.42035.dmg</string>
 	<key>installer_item_size</key>
-	<integer>254549</integer>
+	<integer>568357</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.google.antigravity</string>
+			<string>com.openai.codex</string>
 			<key>CFBundleName</key>
-			<string>Antigravity</string>
+			<string>ChatGPT</string>
 			<key>CFBundleShortVersionString</key>
-			<string>2.41.0</string>
+			<string>26.1212.42035</string>
 			<key>CFBundleVersion</key>
-			<string>2.41.0</string>
+			<string>42895</string>
 			<key>minosversion</key>
 			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/Antigravity.app</string>
+			<string>/Applications/ChatGPT.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,13 +60,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Antigravity.app</string>
+			<string>ChatGPT.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
 	<string>13.0</string>
 	<key>name</key>
-	<string>Antigravity</string>
+	<string>Codex</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>unattended_uninstall</key>
@@ -76,6 +76,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>2.41.0</string>
+	<string>26.1212.42035</string>
 </dict>
 </plist>
