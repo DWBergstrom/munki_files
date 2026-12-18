@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-16T06:02:57Z</date>
+		<date>2026-12-18T06:05:24Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,32 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
-	<key>developer</key>
-	<string>OpenAI</string>
+	<string>Chrome is a fast, simple, and secure web browser, built for the modern web.</string>
 	<key>display_name</key>
-	<string>Codex</string>
+	<string>Google Chrome</string>
 	<key>installer_item_hash</key>
-	<string>f498caa2935f1b3a22da79bd71b1f20d0ac83cfaf343d2bf476565f7c53333d5</string>
+	<string>670a56bce0c974532c5f4e73052cf2bfe966568c0c9b9f6e632434c4ff61feb8</string>
 	<key>installer_item_location</key>
-	<string>apps/Codex/Codex-26.1212.41730.dmg</string>
+	<string>apps/GoogleChrome-159.0.8154.113.dmg</string>
 	<key>installer_item_size</key>
-	<integer>568165</integer>
+	<integer>284309</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.openai.codex</string>
+			<string>com.google.Chrome</string>
 			<key>CFBundleName</key>
-			<string>ChatGPT</string>
+			<string>Chrome</string>
 			<key>CFBundleShortVersionString</key>
-			<string>26.1212.41730</string>
+			<string>159.0.8154.113</string>
 			<key>CFBundleVersion</key>
-			<string>42668</string>
+			<string>8154.113</string>
 			<key>minosversion</key>
 			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/ChatGPT.app</string>
+			<string>/Applications/Google Chrome.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,22 +58,20 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>ChatGPT.app</string>
+			<string>Google Chrome.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
 	<string>13.0</string>
 	<key>name</key>
-	<string>Codex</string>
+	<string>GoogleChrome</string>
 	<key>unattended_install</key>
-	<true/>
-	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>26.1212.41730</string>
+	<string>159.0.8154.113</string>
 </dict>
 </plist>

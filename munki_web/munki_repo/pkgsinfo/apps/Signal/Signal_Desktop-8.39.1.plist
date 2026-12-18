@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-10T06:13:57Z</date>
+		<date>2026-12-18T06:14:22Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.</string>
+	<string> </string>
 	<key>developer</key>
-	<string>Zed Industries, Inc.</string>
+	<string>RIDDLE QUIET VENTURES, LLC</string>
 	<key>display_name</key>
-	<string>Zed</string>
+	<string>Signal Desktop</string>
 	<key>installer_item_hash</key>
-	<string>93c3534a5947ad3064ea676ffeb36750e98397b0724c9819c8abb07dbb7ceaae</string>
+	<string>7d5761ccab9db987b9bd9a5cee2b180e38e51fdc519720f496eaa5b4e0bad82f</string>
 	<key>installer_item_location</key>
-	<string>apps/Zed/Zed-1.32.0.dmg</string>
+	<string>apps/Signal/signal-desktop-mac-universal-8.39.1.dmg</string>
 	<key>installer_item_size</key>
-	<integer>88829</integer>
+	<integer>262905</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>dev.zed.Zed</string>
+			<string>org.whispersystems.signal-desktop</string>
 			<key>CFBundleName</key>
-			<string>Zed</string>
+			<string>Signal</string>
 			<key>CFBundleShortVersionString</key>
-			<string>1.32.0</string>
+			<string>8.39.1</string>
 			<key>CFBundleVersion</key>
-			<string>20261209.153206</string>
+			<string>1</string>
 			<key>minosversion</key>
-			<string>12.0</string>
+			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/Zed.app</string>
+			<string>/Applications/Signal.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,22 +60,20 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Zed.app</string>
+			<string>Signal.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>12.0</string>
+	<string>13.0</string>
 	<key>name</key>
-	<string>Zed</string>
+	<string>Signal_Desktop</string>
 	<key>unattended_install</key>
-	<true/>
-	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>1.32.0</string>
+	<string>8.39.1</string>
 </dict>
 </plist>

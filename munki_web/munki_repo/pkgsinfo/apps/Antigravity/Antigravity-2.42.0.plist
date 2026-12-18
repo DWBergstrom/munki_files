@@ -7,7 +7,7 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-10T05:56:23Z</date>
+		<date>2026-12-18T05:55:04Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
@@ -19,37 +19,35 @@
 	<array>
 		<string>testing</string>
 	</array>
-	<key>category</key>
-	<string>Browsers</string>
 	<key>description</key>
-	<string>The new Brave browser blocks ads and trackers that slow you down and invade your privacy. Discover a new way of thinking about how the web can work.</string>
+	<string>Google's agentic development platform, evolving the IDE into the agent-first era.</string>
 	<key>developer</key>
-	<string>Brave Software Inc.</string>
+	<string>Google</string>
 	<key>display_name</key>
-	<string>Brave Browser</string>
+	<string>Antigravity</string>
 	<key>installer_item_hash</key>
-	<string>d44cd8b2459440271b53c8db8f01e68a20aa71c7ff6c5125c7c95b5d604a46d2</string>
+	<string>b09381027574fc6a62a7fe1c4ea626007212fbe8084797116469e3c7701f1f58</string>
 	<key>installer_item_location</key>
-	<string>apps/Brave/Brave-159.1.101.63.dmg</string>
+	<string>apps/Antigravity/Antigravity-2.42.0.dmg</string>
 	<key>installer_item_size</key>
-	<integer>363054</integer>
+	<integer>252780</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.brave.Browser</string>
+			<string>com.google.antigravity</string>
 			<key>CFBundleName</key>
-			<string>Brave</string>
+			<string>Antigravity</string>
 			<key>CFBundleShortVersionString</key>
-			<string>159.1.101.63</string>
+			<string>2.42.0</string>
 			<key>CFBundleVersion</key>
-			<string>201.63</string>
+			<string>2.42.0</string>
 			<key>minosversion</key>
 			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/Brave Browser.app</string>
+			<string>/Applications/Antigravity.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -62,20 +60,22 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Brave Browser.app</string>
+			<string>Antigravity.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
 	<string>13.0</string>
 	<key>name</key>
-	<string>Brave</string>
+	<string>Antigravity</string>
 	<key>unattended_install</key>
+	<true/>
+	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>159.1.101.63</string>
+	<string>2.42.0</string>
 </dict>
 </plist>
