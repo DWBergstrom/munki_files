@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-16T06:00:12Z</date>
+		<date>2026-12-24T05:54:08Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Your AI partner on desktop. Fast, focused, and designed for deep work.</string>
+	<string>Google's agentic development platform, evolving the IDE into the agent-first era.</string>
 	<key>developer</key>
-	<string>Anthropic PBC</string>
+	<string>Google</string>
 	<key>display_name</key>
-	<string>Claude</string>
+	<string>Antigravity</string>
 	<key>installer_item_hash</key>
-	<string>45333a91621182152bc54f5ca9ab17ebee990463cb00b2bd5d851ba8224e5aa1</string>
+	<string>4f7a344fe4c299d7faa0ce40a95874750e1f63b36078d4d958b68453877b2acb</string>
 	<key>installer_item_location</key>
-	<string>apps/Claude/Claude-19.28495.1.dmg</string>
+	<string>apps/Antigravity/Antigravity-2.43.1.dmg</string>
 	<key>installer_item_size</key>
-	<integer>446099</integer>
+	<integer>255936</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.anthropic.claudefordesktop</string>
+			<string>com.google.antigravity</string>
 			<key>CFBundleName</key>
-			<string>Claude</string>
+			<string>Antigravity</string>
 			<key>CFBundleShortVersionString</key>
-			<string>19.28495.1</string>
+			<string>2.43.1</string>
 			<key>CFBundleVersion</key>
-			<string>19.28495.1</string>
+			<string>2.43.1</string>
 			<key>minosversion</key>
 			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/Claude.app</string>
+			<string>/Applications/Antigravity.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,13 +60,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Claude.app</string>
+			<string>Antigravity.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
 	<string>13.0</string>
 	<key>name</key>
-	<string>Claude</string>
+	<string>Antigravity</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>unattended_uninstall</key>
@@ -76,6 +76,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>19.28495.1</string>
+	<string>2.43.1</string>
 </dict>
 </plist>

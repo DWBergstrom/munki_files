@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-15T06:14:10Z</date>
+		<date>2026-12-20T06:24:29Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -26,11 +26,11 @@
 	<key>display_name</key>
 	<string>Signal Desktop</string>
 	<key>installer_item_hash</key>
-	<string>fb65049532c947c2dac8abcf51ba455092c3ca268d566b9f54b0eeb707618d8c</string>
+	<string>98773ddd0cf2b6d51e36efa8f77ff7c4f24084b7127ea599ca95d9039d0b969f</string>
 	<key>installer_item_location</key>
-	<string>apps/Signal/signal-desktop-mac-universal-8.38.0.dmg</string>
+	<string>apps/Signal/signal-desktop-mac-universal-8.39.3.dmg</string>
 	<key>installer_item_size</key>
-	<integer>262225</integer>
+	<integer>262904</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
@@ -41,7 +41,7 @@
 			<key>CFBundleName</key>
 			<string>Signal</string>
 			<key>CFBundleShortVersionString</key>
-			<string>8.38.0</string>
+			<string>8.39.3</string>
 			<key>CFBundleVersion</key>
 			<string>1</string>
 			<key>minosversion</key>
@@ -74,6 +74,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>8.38.0</string>
+	<string>8.39.3</string>
 </dict>
 </plist>

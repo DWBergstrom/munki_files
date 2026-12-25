@@ -7,51 +7,51 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-11-22T03:06:37Z</date>
+		<date>2026-12-24T06:02:47Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
 	<key>blocking_applications</key>
 	<array>
-		<string>zoom.us</string>
+		<string>Microsoft Auto Update</string>
+		<string>Microsoft Error Reporting</string>
+		<string>Microsoft Word</string>
 	</array>
 	<key>catalogs</key>
 	<array>
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>The Zoom app provides cloud-hosted video conferencing, plus online meetings and group messaging.</string>
-	<key>developer</key>
-	<string>Zoom Video Communications, Inc.</string>
+	<string>The Word you want. State-of-the-art editing, reviewing, and sharing tools make creating and polishing documents easy.</string>
 	<key>display_name</key>
-	<string>Zoom</string>
+	<string>Microsoft Word</string>
 	<key>installed_size</key>
-	<integer>872415</integer>
+	<integer>2847093</integer>
 	<key>installer_item_hash</key>
-	<string>f880af3051cdc08a89d94575227570fe2d7d7a155ca7632be7fe66598de8a089</string>
+	<string>000b02e4ea30c7d13311e26ca21cde0def0629a793a8e520deb73519d37d6279</string>
 	<key>installer_item_location</key>
-	<string>apps/Zoom/Zoom-7.2.5.90525.pkg</string>
+	<string>apps/Microsoft Word 365/Microsoft_Word-16.118.26121929.pkg</string>
 	<key>installer_item_size</key>
-	<integer>376013</integer>
+	<integer>1415340</integer>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>us.zoom.xos</string>
+			<string>com.microsoft.Word</string>
 			<key>CFBundleName</key>
-			<string>zoom.us</string>
+			<string>Word</string>
 			<key>CFBundleShortVersionString</key>
-			<string>7.2.5 (90525)</string>
+			<string>16.118.1</string>
 			<key>CFBundleVersion</key>
-			<string>7.2.5.90525</string>
+			<string>16.118.26121929</string>
 			<key>minosversion</key>
-			<string>10.15</string>
+			<string>15.0</string>
 			<key>path</key>
-			<string>/Applications/zoom.us.app</string>
+			<string>/Applications/Microsoft Word.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -59,22 +59,34 @@
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>10.15</string>
+	<string>15.0</string>
 	<key>name</key>
-	<string>Zoom</string>
-	<key>postuninstall_script</key>
-	<string>#!/bin/sh
-rm -rf /Applications/zoom.us.app
-</string>
+	<string>Microsoft Word 365</string>
 	<key>receipts</key>
 	<array>
 		<dict>
 			<key>installed_size</key>
-			<integer>872415</integer>
+			<integer>2835214</integer>
 			<key>packageid</key>
-			<string>us.zoom.pkg.videomeeting</string>
+			<string>com.microsoft.package.Microsoft_Word.app</string>
 			<key>version</key>
-			<string>7.2.5.90525</string>
+			<string>16.118.26121929</string>
+		</dict>
+		<dict>
+			<key>installed_size</key>
+			<integer>10959</integer>
+			<key>packageid</key>
+			<string>com.microsoft.package.Microsoft_AutoUpdate.app</string>
+			<key>version</key>
+			<string>4.86.26110224</string>
+		</dict>
+		<dict>
+			<key>installed_size</key>
+			<integer>920</integer>
+			<key>packageid</key>
+			<string>com.microsoft.pkg.licensing.v3</string>
+			<key>version</key>
+			<string>16.118.26121929</string>
 		</dict>
 	</array>
 	<key>unattended_install</key>
@@ -86,6 +98,6 @@ rm -rf /Applications/zoom.us.app
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>7.2.5.90525</string>
+	<string>16.118.26121929</string>
 </dict>
 </plist>

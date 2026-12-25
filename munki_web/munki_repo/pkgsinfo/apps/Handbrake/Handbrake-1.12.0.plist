@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-18T05:59:11Z</date>
+		<date>2026-12-23T06:05:51Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -20,38 +20,36 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Your AI partner on desktop. Fast, focused, and designed for deep work.</string>
-	<key>developer</key>
-	<string>Anthropic PBC</string>
+	<string>HandBrake is a tool for converting video from nearly any format to a selection of modern, widely supported codecs.</string>
 	<key>display_name</key>
-	<string>Claude</string>
+	<string>Handbrake</string>
 	<key>installer_item_hash</key>
-	<string>23b7ca30184ad4242c62594e209bdb3a6df733c534f2568412323350beb7d9e2</string>
+	<string>8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309</string>
 	<key>installer_item_location</key>
-	<string>apps/Claude/Claude-19.39161.1.dmg</string>
+	<string>apps/Handbrake/Handbrake-1.12.0.dmg</string>
 	<key>installer_item_size</key>
-	<integer>452346</integer>
+	<integer>49965</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.anthropic.claudefordesktop</string>
+			<string>fr.handbrake.HandBrake</string>
 			<key>CFBundleName</key>
-			<string>Claude</string>
+			<string>HandBrake</string>
 			<key>CFBundleShortVersionString</key>
-			<string>19.39161.1</string>
+			<string>1.12.0</string>
 			<key>CFBundleVersion</key>
-			<string>19.39161.1</string>
+			<string>2026122000</string>
 			<key>minosversion</key>
-			<string>13.0</string>
+			<string>10.13.4</string>
 			<key>path</key>
-			<string>/Applications/Claude.app</string>
+			<string>/Applications/HandBrake.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
-			<string>CFBundleShortVersionString</string>
+			<string>CFBundleVersion</string>
 		</dict>
 	</array>
 	<key>items_to_copy</key>
@@ -60,22 +58,20 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Claude.app</string>
+			<string>HandBrake.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>13.0</string>
+	<string>10.13.4</string>
 	<key>name</key>
-	<string>Claude</string>
+	<string>Handbrake</string>
 	<key>unattended_install</key>
-	<true/>
-	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>19.39161.1</string>
+	<string>1.12.0</string>
 </dict>
 </plist>

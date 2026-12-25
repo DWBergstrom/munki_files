@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-08-24T04:56:07Z</date>
+		<date>2026-12-23T06:01:58Z</date>
 		<key>munki_version</key>
-		<string>7.0.0.5328</string>
+		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>26.5.2</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>macOS app for managing Munki repositories</string>
+	<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
 	<key>developer</key>
-	<string>Hannes Juutilainen</string>
+	<string>OpenAI</string>
 	<key>display_name</key>
-	<string>MunkiAdmin</string>
+	<string>Codex</string>
 	<key>installer_item_hash</key>
-	<string>4cf450ab943406768e12cc3a7c449aa6f3830367626ebce988f3c4b572d682b7</string>
+	<string>722f35977017f7bfb339f1ccc6e4232068c8851b0e86b27192413b470d4f73b8</string>
 	<key>installer_item_location</key>
-	<string>apps/MunkiAdmin/MunkiAdmin-1.11.0b1.dmg</string>
+	<string>apps/Codex/Codex-26.1218.51550.dmg</string>
 	<key>installer_item_size</key>
-	<integer>4615</integer>
+	<integer>589645</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.hjuutilainen.MunkiAdmin</string>
+			<string>com.openai.codex</string>
 			<key>CFBundleName</key>
-			<string>MunkiAdmin</string>
+			<string>ChatGPT</string>
 			<key>CFBundleShortVersionString</key>
-			<string>1.11.0b1</string>
+			<string>26.1218.51550</string>
 			<key>CFBundleVersion</key>
-			<string>1.11.0b1</string>
+			<string>48034</string>
 			<key>minosversion</key>
-			<string>12.0</string>
+			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/MunkiAdmin.app</string>
+			<string>/Applications/ChatGPT.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,20 +60,22 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>MunkiAdmin.app</string>
+			<string>ChatGPT.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>12.0</string>
+	<string>13.0</string>
 	<key>name</key>
-	<string>MunkiAdmin</string>
+	<string>Codex</string>
 	<key>unattended_install</key>
+	<true/>
+	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>1.11.0b1</string>
+	<string>26.1218.51550</string>
 </dict>
 </plist>

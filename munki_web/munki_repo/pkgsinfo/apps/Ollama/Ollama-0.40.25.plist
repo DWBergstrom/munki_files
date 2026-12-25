@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-17T05:57:44Z</date>
+		<date>2026-12-20T06:18:54Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -19,37 +19,35 @@
 	<array>
 		<string>testing</string>
 	</array>
-	<key>category</key>
-	<string>Browsers</string>
 	<key>description</key>
-	<string>The new Brave browser blocks ads and trackers that slow you down and invade your privacy. Discover a new way of thinking about how the web can work.</string>
+	<string>Get up and running with Llama 3.2, Mistral, Gemma 2, and other large language models.</string>
 	<key>developer</key>
-	<string>Brave Software Inc.</string>
+	<string>Infra Technologies, Inc</string>
 	<key>display_name</key>
-	<string>Brave Browser</string>
+	<string>Ollama</string>
 	<key>installer_item_hash</key>
-	<string>f7d080c991d4dcfa1472eefb0b34e1391fe3f2b3e6ea397194993aad237ac2a4</string>
+	<string>b2b6d9e1f92285e96c808cac72e1e01ee0be47fe65f85be97b3068d8bb9271b6</string>
 	<key>installer_item_location</key>
-	<string>apps/Brave/Brave-159.1.101.66.dmg</string>
+	<string>apps/Ollama/Ollama-0.40.25.dmg</string>
 	<key>installer_item_size</key>
-	<integer>363034</integer>
+	<integer>237510</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.brave.Browser</string>
+			<string>com.electron.ollama</string>
 			<key>CFBundleName</key>
-			<string>Brave</string>
+			<string>Ollama</string>
 			<key>CFBundleShortVersionString</key>
-			<string>159.1.101.66</string>
+			<string>0.40.25</string>
 			<key>CFBundleVersion</key>
-			<string>201.66</string>
+			<string>0.40.25</string>
 			<key>minosversion</key>
-			<string>13.0</string>
+			<string>14.0</string>
 			<key>path</key>
-			<string>/Applications/Brave Browser.app</string>
+			<string>/Applications/Ollama.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -62,20 +60,34 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Brave Browser.app</string>
+			<string>Ollama.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>13.0</string>
+	<string>14.0</string>
 	<key>name</key>
-	<string>Brave</string>
+	<string>Ollama</string>
+	<key>postinstall_script</key>
+	<string>#!/bin/bash
+
+# Script built from: https://github.com/ollama/ollama/issues/851#issuecomment-1889808636
+# Please note admin rights are still needed as the file that records whether first time run has completed is located in the Users home folder. see https://github.com/ollama/ollama/issues/6814
+
+# Install Command Line Tools
+if ! [ -f /usr/local/bin/ollama ]; then
+  /usr/bin/touch /usr/local/bin/ollama ; /bin/ln -s -f /Applications/Ollama.app/Contents/Resources/ollama /usr/local/bin/ollama
+fi
+
+exit</string>
 	<key>unattended_install</key>
+	<true/>
+	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>159.1.101.66</string>
+	<string>0.40.25</string>
 </dict>
 </plist>

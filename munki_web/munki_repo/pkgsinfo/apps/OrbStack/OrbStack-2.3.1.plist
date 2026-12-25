@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-06T06:08:19Z</date>
+		<date>2026-12-25T06:03:20Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -19,35 +19,37 @@
 	<array>
 		<string>testing</string>
 	</array>
+	<key>category</key>
+	<string>Development</string>
 	<key>description</key>
-	<string>Open-source menu bar toolkit bundling several small macOS utilities.</string>
+	<string>OrbStack is a fast, light, and simple way to run containers and Linux machines on macOS. It's a supercharged alternative to Docker Desktop and WSL, all in one easy-to-use app.</string>
 	<key>developer</key>
-	<string>Pedro Gomes</string>
+	<string>Orbital Labs, LLC</string>
 	<key>display_name</key>
-	<string>Vorssaint</string>
+	<string>OrbStack</string>
 	<key>installer_item_hash</key>
-	<string>38adcdfd768502cf14b926eff73c5be1b8c41b5c008ef9f0ce086204f86169de</string>
+	<string>1180974169df185c8af93ced8eb50cd934657dd3c26c00d141bf1d6c12db2303</string>
 	<key>installer_item_location</key>
-	<string>apps/Vorssaint/Vorssaint-3.4.6.dmg</string>
+	<string>apps/OrbStack/OrbStack-arm64-2.3.1.dmg</string>
 	<key>installer_item_size</key>
-	<integer>29664</integer>
+	<integer>370316</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.vorssaint.utils</string>
+			<string>dev.kdrag0n.MacVirt</string>
 			<key>CFBundleName</key>
-			<string>Vorssaint</string>
+			<string>OrbStack</string>
 			<key>CFBundleShortVersionString</key>
-			<string>3.4.6</string>
+			<string>2.3.1</string>
 			<key>CFBundleVersion</key>
-			<string>108</string>
+			<string>25406</string>
 			<key>minosversion</key>
-			<string>14.0</string>
+			<string>15.0</string>
 			<key>path</key>
-			<string>/Applications/Vorssaint.app</string>
+			<string>/Applications/OrbStack.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,13 +62,17 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Vorssaint.app</string>
+			<string>OrbStack.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>14.0</string>
+	<string>15.0</string>
 	<key>name</key>
-	<string>Vorssaint</string>
+	<string>OrbStack</string>
+	<key>supported_architectures</key>
+	<array>
+		<string>arm64</string>
+	</array>
 	<key>unattended_install</key>
 	<true/>
 	<key>unattended_uninstall</key>
@@ -76,6 +82,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>3.4.6</string>
+	<string>2.3.1</string>
 </dict>
 </plist>

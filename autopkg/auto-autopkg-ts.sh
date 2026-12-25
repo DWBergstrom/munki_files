@@ -5,7 +5,7 @@ if [[ "$1" == "--help" || "$1" == "-h" ]]; then
 	echo "Usage: $(basename "$0") [option] [flags]"
 	echo ""
 	echo "Options:"
-	echo "  (none)             Run full autopkg workflow (repoclean, verify trust, run all overrides, makecatalogs, git commit)"
+	echo "  (none)             Run full autopkg workflow (repoclean, verify trust, run all overrides, makecatalogs, git commit, prune cache)"
 	echo "  --make-overrides   Create new overrides for specified recipes"
 	echo "                     Example: $0 --make-overrides Firefox.munki Chrome.munki"
 	echo "  --run-overrides    Run a specific override"
@@ -14,13 +14,15 @@ if [[ "$1" == "--help" || "$1" == "-h" ]]; then
 	echo "                     Also scans remote hosts listed in autopkg-scan-hosts file"
 	echo "  --verify-icons     Check that all packages in Munki repo have icons"
 	echo "  --restart-server   Restart python http.server and Tailscale serve only"
+	echo "  --prune-cache      Prune the AutoPkg cache (keeps newest download/build per recipe, last N receipts)"
+	echo "                     Add --dry-run to report what would be removed"
+	echo "                     AUTOPKG_CACHE_KEEP_RECEIPTS=N sets receipts kept per recipe (default 5)"
 	echo "  --help, -h         Show this help message"
 	echo ""
 	echo "Flags (can be combined with options):"
 	echo "  --force-import     Force re-import packages even if already in Munki repo (use for testing only)"
 	echo "  --scan-host USER@HOST  Add additional host to scan for --find-missing (can be used multiple times)"
 	echo "  --local-only       Skip scanning remote hosts for --find-missing"
-\techo "  --tailscale        Scan hosts discovered via tailscale status for --find-missing"
 	echo ""
 	echo "Log file: ${HOME}/Library/Logs/auto-autopkg-ts.log"
 	exit 0
@@ -33,15 +35,12 @@ ORIGINAL_ARGS=("$@")
 FORCE_MUNKIIMPORT=""
 EXTRA_SCAN_HOSTS=()
 LOCAL_ONLY=false
-USE_TAILSCALE_HOSTS=false
 
 for arg in "$@"; do
 	if [[ "${arg}" == "--force-import" ]]; then
 		FORCE_MUNKIIMPORT="-k force_munkiimport=true"
 	elif [[ "${arg}" == "--local-only" ]]; then
 		LOCAL_ONLY=true
-	elif [[ "${arg}" == "--tailscale" ]]; then
-		USE_TAILSCALE_HOSTS=true
 	fi
 done
 
@@ -115,32 +114,32 @@ log "Log file: ${LOG_FILE}"
 # Verify tailscale is installed
 log "verifying tailscale is installed..."
 if ! TAILSCALE_CMD=$(command -v tailscale) &> /dev/null; then
-	error "Tailscale could not be found. Please install Tailscale and try again."
-	exit 1
+    error "Tailscale could not be found. Please install Tailscale and try again."
+    exit 1
 else
 	log "Tailscale is installed at ${TAILSCALE_CMD}"
 fi
 # Verify python3 is installed
 log "verifying python3 is installed..."
 if ! PYTHON_CMD=$(command -v python3) &> /dev/null; then
-	error "Python3 could not be found. Please install Python3 and try again."
-	exit 1
+    error "Python3 could not be found. Please install Python3 and try again."
+    exit 1
 else
 	log "Python3 is installed at ${PYTHON_CMD}"
 fi
 # Verify autopkg is installed
 log "verifying autopkg is installed..."
 if ! AUTOPKG_CMD=$(command -v autopkg) &> /dev/null; then
-	error "Autopkg could not be found. Please install Autopkg and try again."
-	exit 1
+    error "Autopkg could not be found. Please install Autopkg and try again."
+    exit 1
 else
 	log "Autopkg is installed at ${AUTOPKG_CMD}"
 fi
 # Verify munki is installed
 log "verifying munki is installed..."
 if ! MANAGEDSOFTWAREUPDATE_CMD=$(command -v managedsoftwareupdate) &> /dev/null; then
-	error "Munki could not be found. Please install Munki and try again."
-	exit 1
+    error "Munki could not be found. Please install Munki and try again."
+    exit 1
 else
 	log "Munki is installed at ${MANAGEDSOFTWAREUPDATE_CMD}"
 fi
@@ -186,8 +185,6 @@ AUTOPKG_DIR="/Volumes/${VOLUME_NAME}/munki_files/autopkg"
 MUNKI_REPO_PATH="/Volumes/${VOLUME_NAME}/munki_files/munki_web/munki_repo/"
 # Define the override directory
 OVERRIDES_DIR="/Volumes/${VOLUME_NAME}/munki_files/autopkg/overrides"
-# Exclude Steam games from app inventory (apps under Steam library directories)
-EXCLUDE_STEAM="true"
 AUTOPKG_REPOS_FILE="${AUTOPKG_DIR}/autopkg-repos"
 
 # Verify volume is mounted
@@ -202,8 +199,8 @@ WEBSERVER_NAME="coherence"
 WEBSERVER_PORT="8080"
 WEBSERVER_STATUS=""
 if $TAILSCALE_CMD status | grep $WEBSERVER_NAME | grep "offline" > /dev/null; then
-	WEBSERVER_STATUS="offline"
-else
+    WEBSERVER_STATUS="offline"
+  else
 	WEBSERVER_STATUS="online as $WEBSERVER_NAME"
 fi
 log "Webserver host status: ${WEBSERVER_STATUS}"
@@ -219,8 +216,10 @@ RSYNC_URL=""
 RSYNC_DESTINATION_PATH=""
 
 # Restart python http.server + Tailscale serve.
-# Uses nohup/disown so the server survives LaunchAgent job exit (launchd
-# otherwise kills the job's process group when the nightly run finishes).
+# Prefer the KeepAlive LaunchAgent (com.dwbergstrom.munki-webserver) when loaded;
+# fall back to a direct nohup start otherwise.
+MUNKI_WEBSERVER_LABEL="com.dwbergstrom.munki-webserver"
+
 function restart_munki_server {
 	log "Restarting Munki web server (python http.server + Tailscale serve)..."
 
@@ -229,27 +228,34 @@ function restart_munki_server {
 		return 1
 	fi
 
-	if pgrep -f "http.server" >/dev/null 2>&1; then
-		log "Stopping existing python http.server..."
-		pkill -f "python3 -m http.server ${WEBSERVER_PORT}" 2>/dev/null || true
-		# Fallback if the more specific pattern missed
+	local uid_num
+	uid_num="$(id -u)"
+	if launchctl print "gui/${uid_num}/${MUNKI_WEBSERVER_LABEL}" >/dev/null 2>&1; then
+		log "Kickstarting KeepAlive LaunchAgent ${MUNKI_WEBSERVER_LABEL}..."
+		launchctl kickstart -k "gui/${uid_num}/${MUNKI_WEBSERVER_LABEL}" 2>/dev/null \
+			|| launchctl kill SIGTERM "gui/${uid_num}/${MUNKI_WEBSERVER_LABEL}" 2>/dev/null \
+			|| true
+		sleep 3
+	else
+		log "KeepAlive LaunchAgent not loaded; starting python directly..."
 		if pgrep -f "http.server" >/dev/null 2>&1; then
-			kill -9 $(pgrep -f "http.server") 2>/dev/null || true
+			pkill -f "python3 -m http.server ${WEBSERVER_PORT}" 2>/dev/null || true
+			if pgrep -f "http.server" >/dev/null 2>&1; then
+				kill -9 $(pgrep -f "http.server") 2>/dev/null || true
+			fi
+			sleep 1
 		fi
-		sleep 1
+		nohup bash -c "cd \"${MUNKI_REPO_PATH}\" && exec python3 -m http.server ${WEBSERVER_PORT} --bind 127.0.0.1" \
+			>/dev/null 2>&1 &
+		PYTHON_SERVER_PID=$!
+		disown "${PYTHON_SERVER_PID}" 2>/dev/null || true
+		sleep 2
 	fi
 
-	log "Starting Python server..."
-	# Serve from repo path; nohup+disown so this outlives the script / launchd job
-	nohup bash -c "cd \"${MUNKI_REPO_PATH}\" && exec python3 -m http.server ${WEBSERVER_PORT} --bind 127.0.0.1" \
-		>/dev/null 2>&1 &
-	PYTHON_SERVER_PID=$!
-	disown "${PYTHON_SERVER_PID}" 2>/dev/null || true
-
-	sleep 2
 	if curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:${WEBSERVER_PORT}/" | grep -qE '200|301|302'; then
 		PYTHON_SERVER_STATUS="running"
-		log "Python server status: ${PYTHON_SERVER_STATUS} at http://127.0.0.1:${WEBSERVER_PORT} (pid ${PYTHON_SERVER_PID})"
+		PYTHON_SERVER_PID="$(pgrep -f "http.server ${WEBSERVER_PORT}" | head -1 || true)"
+		log "Python server status: ${PYTHON_SERVER_STATUS} at http://127.0.0.1:${WEBSERVER_PORT} (pid ${PYTHON_SERVER_PID:-unknown})"
 	else
 		PYTHON_SERVER_STATUS="started but not responding"
 		warn "Python server status: ${PYTHON_SERVER_STATUS} - may need a moment to start"
@@ -257,10 +263,10 @@ function restart_munki_server {
 
 	# Always (re)apply serve so /munki keeps pointing at the local python server
 	log "Configuring Tailscale serve /munki -> http://127.0.0.1:${WEBSERVER_PORT}/"
-	if ! "${TAILSCALE_CMD}" serve --bg --set-path /munki "http://127.0.0.1:${WEBSERVER_PORT}/" 2>/dev/null; then
-		"${TAILSCALE_CMD}" serve reset 2>/dev/null
+	if ! "${TAILSCALE_CMD}" serve --bg --set-path /munki "http://127.0.0.1:${WEBSERVER_PORT}/" >/dev/null 2>&1; then
+		"${TAILSCALE_CMD}" serve reset >/dev/null 2>&1
 		sleep 1
-		if ! "${TAILSCALE_CMD}" serve --bg --set-path /munki "http://127.0.0.1:${WEBSERVER_PORT}/" 2>/dev/null; then
+		if ! "${TAILSCALE_CMD}" serve --bg --set-path /munki "http://127.0.0.1:${WEBSERVER_PORT}/" >/dev/null 2>&1; then
 			error "Failed to configure Tailscale serve"
 			return 1
 		fi
@@ -271,7 +277,7 @@ function restart_munki_server {
 	serve_output=$("${TAILSCALE_CMD}" serve status 2>/dev/null)
 	TAILSCALE_URL=$(echo "${serve_output}" | grep -E "^https://.*\.ts\.net" | head -1 | awk '{print $1}' | sed 's/ (tailnet only)//')
 	if echo "${serve_output}" | grep -q "/munki" && [ -n "${TAILSCALE_URL}" ]; then
-		TAILSCALE_SERVING_STATUS="serving"
+    TAILSCALE_SERVING_STATUS="serving"
 		log "Tailscale serving status: ${TAILSCALE_SERVING_STATUS} at ${TAILSCALE_URL}/munki"
 	else
 		TAILSCALE_SERVING_STATUS="configured but URL not found"
@@ -288,9 +294,23 @@ function verify_autopkg_settings {
 		error "autopkg-repos file not found at ${AUTOPKG_REPOS_FILE}"
 		exit 1
 	fi
-	for repo in $(cat "${AUTOPKG_REPOS_FILE}"); do
-		"${AUTOPKG_CMD}" repo-add "${repo}"
-	done
+	local repo_count=0
+	local repo_fail=0
+	while IFS= read -r repo || [ -n "${repo}" ]; do
+		# Skip blanks and comments
+		[[ -z "${repo}" || "${repo}" =~ ^[[:space:]]*# ]] && continue
+		repo_count=$((repo_count + 1))
+		# repo-add is noisy when repos are already present; keep failures only
+		if ! "${AUTOPKG_CMD}" repo-add "${repo}" >/dev/null 2>&1; then
+			repo_fail=$((repo_fail + 1))
+			warn "Failed to add autopkg repo: ${repo}"
+		fi
+	done < "${AUTOPKG_REPOS_FILE}"
+	if [ "${repo_fail}" -gt 0 ]; then
+		warn "Ensured ${repo_count} autopkg recipe repo(s) (${repo_fail} failed)"
+	else
+		log "Ensured ${repo_count} autopkg recipe repo(s)"
+	fi
 	log "Autopkg recipe override directory: $(defaults read com.github.autopkg RECIPE_OVERRIDE_DIRS)"
 	log "Autopkg munki repo: $(defaults read com.github.autopkg MUNKI_REPO)"
 }
@@ -684,57 +704,66 @@ function find_missing_overrides {
 	done < <(ls -1 "${OVERRIDES_DIR}"/*.munki.recipe "${OVERRIDES_DIR}"/*.recipe 2>/dev/null | sort -u)
 	log "Found ${override_count} existing overrides"
 	
-	# Collect all app names from local and remote sources via mac_app_inventory.py
+	# Collect all app names from local and remote sources
 	all_app_names=()
-
-	log "Scanning installed applications via mac_app_inventory.py..."
-
-	INVENTORY_PY="${AUTOPKG_DIR}/mac_app_inventory.py"
-	INVENTORY_ARGS=(--format names --skip-list "${SKIP_LIST_FILE}" --compare-overrides "${OVERRIDES_DIR}" --missing-only)
-
-	# --tailscale implies remote scanning, so skip --local-only
-	if [ "${USE_TAILSCALE_HOSTS}" != "true" ]; then
-		INVENTORY_ARGS+=(--local-only)
-	fi
-
-	if [ "${USE_TAILSCALE_HOSTS}" = "true" ]; then
-		INVENTORY_ARGS+=(--tailscale)
-	fi
-
+	
+	# Scan local /Applications
+	log "Scanning local applications..."
+	local_app_count=0
+	for app_path in /Applications/*.app ~/Applications/*.app; do
+		if [ -d "${app_path}" ]; then
+			((local_app_count++))
+			app_name=$(basename "${app_path}" .app)
+			all_app_names+=("${app_name}")
+		fi
+	done
+	log "Found ${local_app_count} local applications"
+	
+	# Scan remote hosts (unless --local-only)
 	SCAN_HOSTS_FILE="${AUTOPKG_DIR}/autopkg-scan-hosts"
-
-	if [ "${EXCLUDE_STEAM}" = "true" ]; then
-		INVENTORY_ARGS+=(--exclude-steam)
-	fi
-
 	if [ "${LOCAL_ONLY}" != "true" ]; then
-		# Add remote hosts from config file
+		# Build list of hosts to scan
+		hosts_to_scan=()
+		
+		# Add hosts from config file
 		if [ -f "${SCAN_HOSTS_FILE}" ]; then
 			log "Reading hosts from: ${SCAN_HOSTS_FILE}"
-			host_count=0
 			while IFS= read -r line; do
 				# Skip comments and empty lines
 				[[ "${line}" =~ ^[[:space:]]*# ]] && continue
 				[[ -z "${line// }" ]] && continue
-				INVENTORY_ARGS+=(--scan-host "${line}")
-				((host_count++))
+				hosts_to_scan+=("${line}")
 			done < "${SCAN_HOSTS_FILE}"
-			log "Found ${host_count} host(s) in config file"
+			log "Found ${#hosts_to_scan[@]} host(s) in config file"
 		else
 			info "No scan hosts config file found at: ${SCAN_HOSTS_FILE}"
 		fi
-
+		
 		# Add extra hosts from --scan-host flags
 		for host in "${EXTRA_SCAN_HOSTS[@]}"; do
-			INVENTORY_ARGS+=(--scan-host "${host}")
+			hosts_to_scan+=("${host}")
+		done
+		
+		if [ ${#hosts_to_scan[@]} -eq 0 ]; then
+			info "No remote hosts to scan"
+		fi
+		
+		# Scan each remote host
+		for host in "${hosts_to_scan[@]}"; do
+			log "Scanning remote host: ${host}..."
+			remote_apps=$(ssh -o ConnectTimeout=10 -o BatchMode=yes "${host}" 'ls -1 /Applications/ 2>/dev/null | grep "\.app$" | sed "s/\.app$//"' 2>/dev/null)
+			if [ $? -eq 0 ] && [ -n "${remote_apps}" ]; then
+				remote_count=$(echo "${remote_apps}" | wc -l | tr -d ' ')
+				log "Found ${remote_count} applications on ${host}"
+				while IFS= read -r app_name; do
+					[ -n "${app_name}" ] && all_app_names+=("${app_name}")
+				done <<< "${remote_apps}"
+			else
+				warn "Could not connect to ${host} (check SSH key auth)"
+			fi
 		done
 	fi
-
-	while IFS= read -r app_name; do
-		[ -n "${app_name}" ] && all_app_names+=("${app_name}")
-	done < <(python3 "${INVENTORY_PY}" "${INVENTORY_ARGS[@]}")
-
-	log "Found ${#all_app_names[@]} application(s) without overrides"
+	
 	# Deduplicate app names (bash 3.2 compatible)
 	unique_app_names=()
 	while IFS= read -r name; do
@@ -1405,6 +1434,105 @@ function save_changes_to_git {
 	log "Changes saved to git in ${MUNKI_REPO_PATH}"
 }
 
+# Prune the AutoPkg cache. Per recipe cache dir it keeps:
+#   - downloads/: the newest file plus any file from the same run (within 1 day),
+#     so URLDownloader's etag/last-modified xattrs still prevent re-downloads
+#   - the newest built pkg/dmg/zip at the top level (avoids nightly rebuilds of
+#     recipes like GarageBand that have no downloads/ dir)
+#   - the newest AUTOPKG_CACHE_KEEP_RECEIPTS receipts
+# Everything else (older builds, unpacked payloads) is removed, as are cache
+# dirs whose recipe identifier no longer matches any override.
+# Pass "dry-run" as $1 to report without deleting.
+function prune_autopkg_cache {
+	local dry_run=false
+	[[ "${1:-}" == "dry-run" ]] && dry_run=true
+	local cache_dir
+	cache_dir=$(defaults read com.github.autopkg CACHE_DIR 2>/dev/null || true)
+	cache_dir="${cache_dir:-${HOME}/Library/AutoPkg/Cache}"
+	local keep_receipts="${AUTOPKG_CACHE_KEEP_RECEIPTS:-5}"
+
+	if [ ! -d "${cache_dir}" ]; then
+		warn "AutoPkg cache not found at ${cache_dir} - skipping prune"
+		return 0
+	fi
+	if pgrep -qf "autopkg run"; then
+		warn "autopkg is currently running - skipping cache prune"
+		return 0
+	fi
+
+	_kb_to_gb() { awk -v kb="$1" 'BEGIN { printf "%.1f", kb / 1048576 }'; }
+	local before_kb freed_kb=0 removed=0
+	before_kb=$(du -sk "${cache_dir}" | awk '{print $1}')
+	log "Pruning AutoPkg cache at ${cache_dir} ($(_kb_to_gb "${before_kb}") GB)$(${dry_run} && echo ' [dry run]')"
+
+	_prune_rm() {
+		local kb
+		kb=$(du -sk "$1" 2>/dev/null | awk '{print $1}')
+		freed_kb=$((freed_kb + ${kb:-0}))
+		removed=$((removed + 1))
+		if ${dry_run}; then
+			write_log "[prune dry-run] would remove: $1"
+		else
+			rm -rf "$1"
+		fi
+	}
+
+	local -a override_ids=()
+	local f id
+	for f in "${OVERRIDES_DIR}"/*.recipe; do
+		[ -f "${f}" ] || continue
+		id=$(/usr/libexec/PlistBuddy -c "Print :Identifier" "${f}" 2>/dev/null) && override_ids+=("${id}")
+	done
+
+	local recipe_dir name entry newest newest_m m
+	for recipe_dir in "${cache_dir}"/*/; do
+		recipe_dir="${recipe_dir%/}"
+		name=$(basename "${recipe_dir}")
+
+		# Only treat as orphaned if we actually loaded overrides
+		if [ ${#override_ids[@]} -gt 0 ] && [[ " ${override_ids[*]} " != *" ${name} "* ]]; then
+			info "Removing cache for recipe with no override: ${name}"
+			_prune_rm "${recipe_dir}"
+			continue
+		fi
+
+		if [ -d "${recipe_dir}/downloads" ]; then
+			newest_m=$(find "${recipe_dir}/downloads" -maxdepth 1 -type f -exec stat -f '%m' {} + 2>/dev/null | sort -n | tail -1)
+			if [ -n "${newest_m}" ]; then
+				while IFS= read -r -d '' entry; do
+					m=$(stat -f '%m' "${entry}")
+					(( m < newest_m - 86400 )) && _prune_rm "${entry}"
+				done < <(find "${recipe_dir}/downloads" -maxdepth 1 -type f -print0)
+			fi
+		fi
+
+		if [ -d "${recipe_dir}/receipts" ]; then
+			while IFS= read -r entry; do
+				_prune_rm "${recipe_dir}/receipts/${entry}"
+			done < <(ls -1t "${recipe_dir}/receipts" | tail -n +$((keep_receipts + 1)))
+		fi
+
+		newest=$(find "${recipe_dir}" -mindepth 1 -maxdepth 1 \( -iname '*.pkg' -o -iname '*.dmg' -o -iname '*.zip' \) \
+			-exec stat -f '%m%t%N' {} + 2>/dev/null | sort -n | tail -1 | cut -f2-)
+		while IFS= read -r -d '' entry; do
+			case "$(basename "${entry}")" in
+				downloads|receipts) continue ;;
+			esac
+			[[ "${entry}" == "${newest}" ]] && continue
+			_prune_rm "${entry}"
+		done < <(find "${recipe_dir}" -mindepth 1 -maxdepth 1 -print0)
+	done
+
+	if ${dry_run}; then
+		log "Cache prune dry run: would remove ${removed} item(s), freeing ~$(_kb_to_gb "${freed_kb}") GB (details in ${LOG_FILE})"
+	else
+		local after_kb
+		after_kb=$(du -sk "${cache_dir}" | awk '{print $1}')
+		log "Cache pruned: removed ${removed} item(s), $(_kb_to_gb "${before_kb}") GB -> $(_kb_to_gb "${after_kb}") GB"
+	fi
+	unset -f _prune_rm _kb_to_gb
+}
+
 function main {
 	# Check if running from launch agent (no TTY available)
 	if [ -t 0 ] && [ -t 1 ]; then
@@ -1420,6 +1548,7 @@ function main {
 		add_new_overrides
 		run_makecatalogs
 		save_changes_to_git
+		prune_autopkg_cache
 	else
 		warn "Running from launch agent - skipping autopkg settings verification and munki settings update (requires sudo)"
 		run_repoclean
@@ -1429,6 +1558,7 @@ function main {
 		add_new_overrides
 		run_makecatalogs
 		save_changes_to_git
+		prune_autopkg_cache
 	fi
 }
 
@@ -1437,6 +1567,13 @@ case $1 in
 	--restart-server)
 		restart_munki_server
 		exit $?
+		;;
+	--prune-cache)
+		if [[ " ${ORIGINAL_ARGS[*]} " == *" --dry-run "* ]]; then
+			prune_autopkg_cache dry-run
+		else
+			prune_autopkg_cache
+		fi
 		;;
 	--make-overrides)
 		make_override "$@"

@@ -14648,68 +14648,6 @@ LOGGED_IN_USER=$(/usr/bin/stat -f%Su /dev/console);
 		<array>
 			<string>testing</string>
 		</array>
-		<key>description</key>
-		<string>Chrome is a fast, simple, and secure web browser, built for the modern web.</string>
-		<key>display_name</key>
-		<string>Google Chrome</string>
-		<key>installer_item_hash</key>
-		<string>345782104c1b9a06dc47c2d106850ad7b42e9ffe8575b99f0dd275ab21f7c0ae</string>
-		<key>installer_item_location</key>
-		<string>apps/GoogleChrome-159.0.8154.108.dmg</string>
-		<key>installer_item_size</key>
-		<integer>284183</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.google.Chrome</string>
-				<key>CFBundleName</key>
-				<string>Chrome</string>
-				<key>CFBundleShortVersionString</key>
-				<string>159.0.8154.108</string>
-				<key>CFBundleVersion</key>
-				<string>8154.108</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/Google Chrome.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Google Chrome.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>GoogleChrome</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>159.0.8154.108</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
 		<key>category</key>
 		<string>Utilities</string>
 		<key>description</key>
@@ -15226,6 +15164,126 @@ LOGGED_IN_USER=$(/usr/bin/stat -f%Su /dev/console);
 	<dict>
 		<key>autoremove</key>
 		<false/>
+		<key>blocking_applications</key>
+		<array>
+			<string>Visual Studio Code.app</string>
+		</array>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Visual Studio Code is a lightweight but powerful source code editor which runs on your desktop and is available for Windows, macOS and Linux.</string>
+		<key>developer</key>
+		<string>Microsoft</string>
+		<key>display_name</key>
+		<string>Visual Studio Code</string>
+		<key>installed_size</key>
+		<integer>954317</integer>
+		<key>installer_item_hash</key>
+		<string>06565bab134c8740d84463dff7efb01eca549212e80fb7f3c517376522ea67bf</string>
+		<key>installer_item_location</key>
+		<string>apps/Visual Studio Code-1.151.1.pkg</string>
+		<key>installer_item_size</key>
+		<integer>346157</integer>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleShortVersionString</key>
+				<string>1.151.1</string>
+				<key>path</key>
+				<string>/Applications/Visual Studio Code.app</string>
+				<key>type</key>
+				<string>application</string>
+			</dict>
+		</array>
+		<key>name</key>
+		<string>Visual Studio Code</string>
+		<key>postinstall_script</key>
+		<string>#!/bin/bash
+
+# Script to change ownership of the .vscode directory in each user's home directory
+
+# Exit Codes
+# 0: Success
+# 95: Not running as root
+
+# Variables
+LOG_PROCESS="fix_vscode_ownership"
+
+#Functions
+writeLog() {
+    # Write to system log
+    /usr/bin/logger -is -t "${LOG_PROCESS}" "[${LOG_PROCESS}] ${1}"
+}
+
+root_check() {
+    if [[ "$(/usr/bin/id -u)" != "0" ]] ; then
+        writeLog "${LOG_PROCESS} MUST run as root..."
+        exit 95
+    fi
+}
+
+main() {
+    # Get a list of all user directories in /Users, excluding some directories
+    for USER in $(/usr/bin/dscl . -list /Users UniqueID | /usr/bin/awk '$2 &gt; 500 { print $1 }'); do
+        
+        # Define the user's home directory
+        USER_DIR=$(/usr/bin/dscl . -read "/Users/${USER}" NFSHomeDirectory | awk '{print $2}')
+
+        # Define the .vscode directory path for this user
+        VSCODE_DIR="${USER_DIR}/.vscode"
+
+        # Check if the .vscode directory exists
+        if [[ -d "${VSCODE_DIR}" ]]; then
+            writeLog "Changing ownership of ${VSCODE_DIR} to ${USER}"
+            /usr/sbin/chown -R "${USER}":staff "${VSCODE_DIR}"
+        else
+            writeLog "Skipping: No .vscode directory found for ${USER}"
+        fi
+
+        # Define the Code directory path for this user
+        VSCODE_LIB_DIR="${USER_DIR}/Library/Application Support/Code"
+        
+        # Check if the Code directory exists
+        if [[ -d "${VSCODE_LIB_DIR}" ]]; then
+            writeLog "Changing ownership of ${VSCODE_LIB_DIR} to ${USER}"
+            /usr/sbin/chown -R "${USER}":staff "${VSCODE_LIB_DIR}"
+        else
+            writeLog "Skipping: No Code directory found for ${USER}"
+        fi
+    done
+}
+
+# Main
+root_check
+main
+writeLog "${LOG_PROCESS} complete."
+
+exit 0</string>
+		<key>receipts</key>
+		<array>
+			<dict>
+				<key>installed_size</key>
+				<integer>954317</integer>
+				<key>packageid</key>
+				<string>com.microsoft.VSCode</string>
+				<key>version</key>
+				<string>1.151.1</string>
+			</dict>
+		</array>
+		<key>unattended_install</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>removepackages</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>1.151.1</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
 		<key>catalogs</key>
 		<array>
 			<string>testing</string>
@@ -15420,90 +15478,6 @@ LOGGED_IN_USER=$(/usr/bin/stat -f%Su /dev/console);
 		<true/>
 		<key>version</key>
 		<string>3.6.11</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>blocking_applications</key>
-		<array>
-			<string>1Password 7</string>
-			<string>1Password Browser Helper</string>
-			<string>1Password</string>
-		</array>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>category</key>
-		<string>Utilities</string>
-		<key>description</key>
-		<string>1Password is a password manager that goes beyond simple password storage by integrating directly with your web browser to automatically log you into websites, enter credit card information, fill registration forms, and easily generate strong passwords.</string>
-		<key>developer</key>
-		<string>AgileBits Inc.</string>
-		<key>display_name</key>
-		<string>1Password</string>
-		<key>installed_size</key>
-		<integer>1055838</integer>
-		<key>installer_item_hash</key>
-		<string>9f3e67b9573249891d314c8ae47147b542fda1fbad25072be0d42d08f19d26a8</string>
-		<key>installer_item_location</key>
-		<string>apps/1Password-8.12.48.pkg</string>
-		<key>installer_item_size</key>
-		<integer>401746</integer>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.1password.1password</string>
-				<key>CFBundleName</key>
-				<string>1Password</string>
-				<key>CFBundleShortVersionString</key>
-				<string>8.12.48</string>
-				<key>CFBundleVersion</key>
-				<string>8.12.48</string>
-				<key>minosversion</key>
-				<string>12.0</string>
-				<key>path</key>
-				<string>/Applications/1Password.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>12.0</string>
-		<key>name</key>
-		<string>1Password</string>
-		<key>postinstall_script</key>
-		<string>#!/bin/bash
-
-LOGGED_IN_USER=$(/usr/bin/stat -f%Su /dev/console); 
-
-/usr/sbin/chown -R "$LOGGED_IN_USER":staff "/Applications/1Password.app"
-
-</string>
-		<key>receipts</key>
-		<array>
-			<dict>
-				<key>installed_size</key>
-				<integer>1055838</integer>
-				<key>packageid</key>
-				<string>com.1password.1password</string>
-				<key>version</key>
-				<string>8.12.48</string>
-			</dict>
-		</array>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>removepackages</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>8.12.48</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -16454,120 +16428,84 @@ fi
 		<false/>
 		<key>blocking_applications</key>
 		<array>
-			<string>Visual Studio Code.app</string>
+			<string>1Password 7</string>
+			<string>1Password Browser Helper</string>
+			<string>1Password</string>
 		</array>
 		<key>catalogs</key>
 		<array>
 			<string>testing</string>
 		</array>
+		<key>category</key>
+		<string>Utilities</string>
 		<key>description</key>
-		<string>Visual Studio Code is a lightweight but powerful source code editor which runs on your desktop and is available for Windows, macOS and Linux.</string>
+		<string>1Password is a password manager that goes beyond simple password storage by integrating directly with your web browser to automatically log you into websites, enter credit card information, fill registration forms, and easily generate strong passwords.</string>
 		<key>developer</key>
-		<string>Microsoft</string>
+		<string>AgileBits Inc.</string>
 		<key>display_name</key>
-		<string>Visual Studio Code</string>
+		<string>1Password</string>
 		<key>installed_size</key>
-		<integer>953882</integer>
+		<integer>1110049</integer>
 		<key>installer_item_hash</key>
-		<string>33e272be60e929eec3703e340383cb49350579d99bfe38e911148a61ad9bcc7d</string>
+		<string>1aa5d4e2963896fae76b842b4ff9453a95252db9af081a1f772c972daa0b84a6</string>
 		<key>installer_item_location</key>
-		<string>apps/Visual Studio Code-1.151.0.pkg</string>
+		<string>apps/1Password-8.12.50.pkg</string>
 		<key>installer_item_size</key>
-		<integer>346009</integer>
+		<integer>424105</integer>
 		<key>installs</key>
 		<array>
 			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.1password.1password</string>
+				<key>CFBundleName</key>
+				<string>1Password</string>
 				<key>CFBundleShortVersionString</key>
-				<string>1.151.0</string>
+				<string>8.12.50</string>
+				<key>CFBundleVersion</key>
+				<string>8.12.50</string>
+				<key>minosversion</key>
+				<string>12.0</string>
 				<key>path</key>
-				<string>/Applications/Visual Studio Code.app</string>
+				<string>/Applications/1Password.app</string>
 				<key>type</key>
 				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
 			</dict>
 		</array>
+		<key>minimum_os_version</key>
+		<string>12.0</string>
 		<key>name</key>
-		<string>Visual Studio Code</string>
+		<string>1Password</string>
 		<key>postinstall_script</key>
 		<string>#!/bin/bash
 
-# Script to change ownership of the .vscode directory in each user's home directory
+LOGGED_IN_USER=$(/usr/bin/stat -f%Su /dev/console); 
 
-# Exit Codes
-# 0: Success
-# 95: Not running as root
+/usr/sbin/chown -R "$LOGGED_IN_USER":staff "/Applications/1Password.app"
 
-# Variables
-LOG_PROCESS="fix_vscode_ownership"
-
-#Functions
-writeLog() {
-    # Write to system log
-    /usr/bin/logger -is -t "${LOG_PROCESS}" "[${LOG_PROCESS}] ${1}"
-}
-
-root_check() {
-    if [[ "$(/usr/bin/id -u)" != "0" ]] ; then
-        writeLog "${LOG_PROCESS} MUST run as root..."
-        exit 95
-    fi
-}
-
-main() {
-    # Get a list of all user directories in /Users, excluding some directories
-    for USER in $(/usr/bin/dscl . -list /Users UniqueID | /usr/bin/awk '$2 &gt; 500 { print $1 }'); do
-        
-        # Define the user's home directory
-        USER_DIR=$(/usr/bin/dscl . -read "/Users/${USER}" NFSHomeDirectory | awk '{print $2}')
-
-        # Define the .vscode directory path for this user
-        VSCODE_DIR="${USER_DIR}/.vscode"
-
-        # Check if the .vscode directory exists
-        if [[ -d "${VSCODE_DIR}" ]]; then
-            writeLog "Changing ownership of ${VSCODE_DIR} to ${USER}"
-            /usr/sbin/chown -R "${USER}":staff "${VSCODE_DIR}"
-        else
-            writeLog "Skipping: No .vscode directory found for ${USER}"
-        fi
-
-        # Define the Code directory path for this user
-        VSCODE_LIB_DIR="${USER_DIR}/Library/Application Support/Code"
-        
-        # Check if the Code directory exists
-        if [[ -d "${VSCODE_LIB_DIR}" ]]; then
-            writeLog "Changing ownership of ${VSCODE_LIB_DIR} to ${USER}"
-            /usr/sbin/chown -R "${USER}":staff "${VSCODE_LIB_DIR}"
-        else
-            writeLog "Skipping: No Code directory found for ${USER}"
-        fi
-    done
-}
-
-# Main
-root_check
-main
-writeLog "${LOG_PROCESS} complete."
-
-exit 0</string>
+</string>
 		<key>receipts</key>
 		<array>
 			<dict>
 				<key>installed_size</key>
-				<integer>953882</integer>
+				<integer>1110049</integer>
 				<key>packageid</key>
-				<string>com.microsoft.VSCode</string>
+				<string>com.1password.1password</string>
 				<key>version</key>
-				<string>1.151.0</string>
+				<string>8.12.50</string>
 			</dict>
 		</array>
 		<key>unattended_install</key>
+		<true/>
+		<key>unattended_uninstall</key>
 		<true/>
 		<key>uninstall_method</key>
 		<string>removepackages</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>1.151.0</string>
+		<string>8.12.50</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -17285,70 +17223,6 @@ exit 0</string>
 		<key>catalogs</key>
 		<array>
 			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Mozilla Firefox is a free and open source web browser.</string>
-		<key>display_name</key>
-		<string>Mozilla Firefox</string>
-		<key>installer_item_hash</key>
-		<string>f992f44077efb801d011b7930d8767683281653d1b7ca8c17c0e8251c2b65835</string>
-		<key>installer_item_location</key>
-		<string>apps/firefox/Firefox-162.0.1.dmg</string>
-		<key>installer_item_size</key>
-		<integer>164853</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>org.mozilla.firefox</string>
-				<key>CFBundleName</key>
-				<string>Firefox</string>
-				<key>CFBundleShortVersionString</key>
-				<string>162.0.1</string>
-				<key>CFBundleVersion</key>
-				<string>16226.12.14</string>
-				<key>minosversion</key>
-				<string>10.15.0</string>
-				<key>path</key>
-				<string>/Applications/Firefox.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>mode</key>
-				<string>ug+w,o-w</string>
-				<key>source_item</key>
-				<string>Firefox.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>10.15.0</string>
-		<key>name</key>
-		<string>Firefox</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>162.0.1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
 			<string>development</string>
 		</array>
 		<key>description</key>
@@ -17405,6 +17279,70 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>113.0</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Mozilla Firefox is a free and open source web browser.</string>
+		<key>display_name</key>
+		<string>Mozilla Firefox</string>
+		<key>installer_item_hash</key>
+		<string>ee89a010cdb8febbc9883fa48b690f5c301971a0ea40050920242a50bacb62e6</string>
+		<key>installer_item_location</key>
+		<string>apps/firefox/Firefox-162.0.2.dmg</string>
+		<key>installer_item_size</key>
+		<integer>164886</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>org.mozilla.firefox</string>
+				<key>CFBundleName</key>
+				<string>Firefox</string>
+				<key>CFBundleShortVersionString</key>
+				<string>162.0.2</string>
+				<key>CFBundleVersion</key>
+				<string>16226.12.18</string>
+				<key>minosversion</key>
+				<string>10.15.0</string>
+				<key>path</key>
+				<string>/Applications/Firefox.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>mode</key>
+				<string>ug+w,o-w</string>
+				<key>source_item</key>
+				<string>Firefox.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>10.15.0</string>
+		<key>name</key>
+		<string>Firefox</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>162.0.2</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -21587,13 +21525,13 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Microsoft Word</string>
 		<key>installed_size</key>
-		<integer>2847032</integer>
+		<integer>2847093</integer>
 		<key>installer_item_hash</key>
-		<string>6dff7cede4b95457b3fe0a4cd2cae45a84e58eae0dd0781011759cff06bfecf9</string>
+		<string>000b02e4ea30c7d13311e26ca21cde0def0629a793a8e520deb73519d37d6279</string>
 		<key>installer_item_location</key>
-		<string>apps/Microsoft Word 365/Microsoft_Word-16.118.26121439.pkg</string>
+		<string>apps/Microsoft Word 365/Microsoft_Word-16.118.26121929.pkg</string>
 		<key>installer_item_size</key>
-		<integer>1415341</integer>
+		<integer>1415340</integer>
 		<key>installs</key>
 		<array>
 			<dict>
@@ -21602,9 +21540,9 @@ exit 0</string>
 				<key>CFBundleName</key>
 				<string>Word</string>
 				<key>CFBundleShortVersionString</key>
-				<string>16.118</string>
+				<string>16.118.1</string>
 				<key>CFBundleVersion</key>
-				<string>16.118.26121439</string>
+				<string>16.118.26121929</string>
 				<key>minosversion</key>
 				<string>15.0</string>
 				<key>path</key>
@@ -21623,11 +21561,11 @@ exit 0</string>
 		<array>
 			<dict>
 				<key>installed_size</key>
-				<integer>2835153</integer>
+				<integer>2835214</integer>
 				<key>packageid</key>
 				<string>com.microsoft.package.Microsoft_Word.app</string>
 				<key>version</key>
-				<string>16.118.26121439</string>
+				<string>16.118.26121929</string>
 			</dict>
 			<dict>
 				<key>installed_size</key>
@@ -21643,7 +21581,7 @@ exit 0</string>
 				<key>packageid</key>
 				<string>com.microsoft.pkg.licensing.v3</string>
 				<key>version</key>
-				<string>16.118.26121439</string>
+				<string>16.118.26121929</string>
 			</dict>
 		</array>
 		<key>unattended_install</key>
@@ -21655,95 +21593,7 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>16.118.26121439</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>blocking_applications</key>
-		<array>
-			<string>Microsoft Auto Update</string>
-			<string>Microsoft Error Reporting</string>
-			<string>Microsoft Word</string>
-		</array>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>The Word you want. State-of-the-art editing, reviewing, and sharing tools make creating and polishing documents easy.</string>
-		<key>display_name</key>
-		<string>Microsoft Word</string>
-		<key>installed_size</key>
-		<integer>2797347</integer>
-		<key>installer_item_hash</key>
-		<string>f2dc3db649e32e9bc21117165a756215773ed912b79adfd0b246473ae0a37e46</string>
-		<key>installer_item_location</key>
-		<string>apps/Microsoft Word 365/Microsoft_Word-16.115.26112915.pkg</string>
-		<key>installer_item_size</key>
-		<integer>1398987</integer>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.microsoft.Word</string>
-				<key>CFBundleName</key>
-				<string>Word</string>
-				<key>CFBundleShortVersionString</key>
-				<string>16.115.3</string>
-				<key>CFBundleVersion</key>
-				<string>16.115.26112915</string>
-				<key>minosversion</key>
-				<string>15.0</string>
-				<key>path</key>
-				<string>/Applications/Microsoft Word.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleVersion</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>15.0</string>
-		<key>name</key>
-		<string>Microsoft Word 365</string>
-		<key>receipts</key>
-		<array>
-			<dict>
-				<key>installed_size</key>
-				<integer>2785509</integer>
-				<key>packageid</key>
-				<string>com.microsoft.package.Microsoft_Word.app</string>
-				<key>version</key>
-				<string>16.115.26112915</string>
-			</dict>
-			<dict>
-				<key>installed_size</key>
-				<integer>10918</integer>
-				<key>packageid</key>
-				<string>com.microsoft.package.Microsoft_AutoUpdate.app</string>
-				<key>version</key>
-				<string>4.85.26080216</string>
-			</dict>
-			<dict>
-				<key>installed_size</key>
-				<integer>920</integer>
-				<key>packageid</key>
-				<string>com.microsoft.pkg.licensing.v3</string>
-				<key>version</key>
-				<string>16.115.26112915</string>
-			</dict>
-		</array>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>removepackages</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>16.115.26112915</string>
+		<string>16.118.26121929</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -33146,70 +32996,6 @@ exit 0</string>
 		<key>display_name</key>
 		<string>MunkiAdmin</string>
 		<key>installer_item_hash</key>
-		<string>4cf450ab943406768e12cc3a7c449aa6f3830367626ebce988f3c4b572d682b7</string>
-		<key>installer_item_location</key>
-		<string>apps/MunkiAdmin/MunkiAdmin-1.11.0b1.dmg</string>
-		<key>installer_item_size</key>
-		<integer>4615</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.hjuutilainen.MunkiAdmin</string>
-				<key>CFBundleName</key>
-				<string>MunkiAdmin</string>
-				<key>CFBundleShortVersionString</key>
-				<string>1.11.0b1</string>
-				<key>CFBundleVersion</key>
-				<string>1.11.0b1</string>
-				<key>minosversion</key>
-				<string>12.0</string>
-				<key>path</key>
-				<string>/Applications/MunkiAdmin.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>MunkiAdmin.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>12.0</string>
-		<key>name</key>
-		<string>MunkiAdmin</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>1.11.0b1</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>macOS app for managing Munki repositories</string>
-		<key>developer</key>
-		<string>Hannes Juutilainen</string>
-		<key>display_name</key>
-		<string>MunkiAdmin</string>
-		<key>installer_item_hash</key>
 		<string>29a4c5ba0ba9cddde9045a78098d7426d1972ff516707af77cd43c3b82b2222f</string>
 		<key>installer_item_location</key>
 		<string>apps/MunkiAdmin/MunkiAdmin-1.10.1__9.dmg</string>
@@ -34170,6 +33956,70 @@ exit 0</string>
 		<key>display_name</key>
 		<string>MunkiAdmin</string>
 		<key>installer_item_hash</key>
+		<string>d87c3a1f81144f4dbe2606b49878e049ec4e83cfcdedf29c82c3777c1789d0ff</string>
+		<key>installer_item_location</key>
+		<string>apps/MunkiAdmin/MunkiAdmin-1.11.0b2.dmg</string>
+		<key>installer_item_size</key>
+		<integer>3593</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.hjuutilainen.MunkiAdmin</string>
+				<key>CFBundleName</key>
+				<string>MunkiAdmin</string>
+				<key>CFBundleShortVersionString</key>
+				<string>1.11.0b2</string>
+				<key>CFBundleVersion</key>
+				<string>1.11.0b2</string>
+				<key>minosversion</key>
+				<string>12.0</string>
+				<key>path</key>
+				<string>/Applications/MunkiAdmin.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>MunkiAdmin.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>12.0</string>
+		<key>name</key>
+		<string>MunkiAdmin</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>1.11.0b2</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>macOS app for managing Munki repositories</string>
+		<key>developer</key>
+		<string>Hannes Juutilainen</string>
+		<key>display_name</key>
+		<string>MunkiAdmin</string>
+		<key>installer_item_hash</key>
 		<string>29a4c5ba0ba9cddde9045a78098d7426d1972ff516707af77cd43c3b82b2222f</string>
 		<key>installer_item_location</key>
 		<string>apps/MunkiAdmin/MunkiAdmin-1.10.1__51.dmg</string>
@@ -34991,33 +34841,56 @@ exit 0</string>
 		<array>
 			<string>testing</string>
 		</array>
+		<key>category</key>
+		<string>Development</string>
 		<key>description</key>
-		<string>Work with Claude directly in your codebase. Build, debug, and ship from your terminal, IDE, Slack, or the web. Describe what you need, and Claude handles the rest.</string>
+		<string>OrbStack is a fast, light, and simple way to run containers and Linux machines on macOS. It's a supercharged alternative to Docker Desktop and WSL, all in one easy-to-use app.</string>
 		<key>developer</key>
-		<string>Anthropic</string>
+		<string>Orbital Labs, LLC</string>
 		<key>display_name</key>
-		<string>claude code</string>
-		<key>installed_size</key>
-		<integer>324520</integer>
+		<string>OrbStack</string>
 		<key>installer_item_hash</key>
-		<string>3dabb896fd62a2edc2318bccfcb7f0b3b429bb8c09eaf7889d53ced4d8046dec</string>
+		<string>1180974169df185c8af93ced8eb50cd934657dd3c26c00d141bf1d6c12db2303</string>
 		<key>installer_item_location</key>
-		<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.352.pkg</string>
+		<string>apps/OrbStack/OrbStack-arm64-2.3.1.dmg</string>
 		<key>installer_item_size</key>
-		<integer>149483</integer>
-		<key>name</key>
-		<string>ClaudeCode</string>
-		<key>receipts</key>
+		<integer>370316</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
 		<array>
 			<dict>
-				<key>installed_size</key>
-				<integer>324520</integer>
-				<key>packageid</key>
-				<string>com.github.autopkg.ClaudeCode</string>
-				<key>version</key>
-				<string>2.1.352</string>
+				<key>CFBundleIdentifier</key>
+				<string>dev.kdrag0n.MacVirt</string>
+				<key>CFBundleName</key>
+				<string>OrbStack</string>
+				<key>CFBundleShortVersionString</key>
+				<string>2.3.1</string>
+				<key>CFBundleVersion</key>
+				<string>25406</string>
+				<key>minosversion</key>
+				<string>15.0</string>
+				<key>path</key>
+				<string>/Applications/OrbStack.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
 			</dict>
 		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>OrbStack.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>15.0</string>
+		<key>name</key>
+		<string>OrbStack</string>
 		<key>supported_architectures</key>
 		<array>
 			<string>arm64</string>
@@ -35027,14 +34900,11 @@ exit 0</string>
 		<key>unattended_uninstall</key>
 		<true/>
 		<key>uninstall_method</key>
-		<string>removepackages</string>
+		<string>remove_copied_items</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.1.352</string>
-		<key>version_script</key>
-		<string>#!/bin/sh
-/usr/local/bin/claude --version | /usr/bin/grep -oE '[0-9]+(\.[0-9]+)+'</string>
+		<string>2.3.1</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -35050,24 +34920,24 @@ exit 0</string>
 		<key>display_name</key>
 		<string>claude code</string>
 		<key>installed_size</key>
-		<integer>321762</integer>
+		<integer>331783</integer>
 		<key>installer_item_hash</key>
-		<string>d468b0024efe695a5c5b36bd1a946d0f56ad996c2778431d477c279aa6f8296e</string>
+		<string>46bdc8c82a528ded2d2cacbd4c8b0135bf4c9b997f6f671f54b9e8d3efbf7294</string>
 		<key>installer_item_location</key>
-		<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.351.pkg</string>
+		<string>apps/ClaudeCode/ClaudeCode-arm64-2.1.358.pkg</string>
 		<key>installer_item_size</key>
-		<integer>148030</integer>
+		<integer>152796</integer>
 		<key>name</key>
 		<string>ClaudeCode</string>
 		<key>receipts</key>
 		<array>
 			<dict>
 				<key>installed_size</key>
-				<integer>321762</integer>
+				<integer>331783</integer>
 				<key>packageid</key>
 				<string>com.github.autopkg.ClaudeCode</string>
 				<key>version</key>
-				<string>2.1.351</string>
+				<string>2.1.358</string>
 			</dict>
 		</array>
 		<key>supported_architectures</key>
@@ -35083,7 +34953,7 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.1.351</string>
+		<string>2.1.358</string>
 		<key>version_script</key>
 		<string>#!/bin/sh
 /usr/local/bin/claude --version | /usr/bin/grep -oE '[0-9]+(\.[0-9]+)+'</string>
@@ -37546,13 +37416,13 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Microsoft Edge</string>
 		<key>installed_size</key>
-		<integer>982130</integer>
+		<integer>981938</integer>
 		<key>installer_item_hash</key>
-		<string>4533e6f5f79ea209c5d4dcb001105844d19d0ddd393345521456aa47a44470af</string>
+		<string>3ff8715bf4d0b7ea3960369573da5990eae0b04023d90ec92b1db8de4f42fdd3</string>
 		<key>installer_item_location</key>
-		<string>apps/Microsoft/Microsoft_Edge-159.0.4402.70.pkg</string>
+		<string>apps/Microsoft/Microsoft_Edge-159.0.4402.72.pkg</string>
 		<key>installer_item_size</key>
-		<integer>440336</integer>
+		<integer>440228</integer>
 		<key>minimum_os_version</key>
 		<string>10.10.0</string>
 		<key>name</key>
@@ -37561,11 +37431,11 @@ exit 0</string>
 		<array>
 			<dict>
 				<key>installed_size</key>
-				<integer>982130</integer>
+				<integer>981938</integer>
 				<key>packageid</key>
 				<string>com.microsoft.edgemac</string>
 				<key>version</key>
-				<string>159.0.4402.70</string>
+				<string>159.0.4402.72</string>
 			</dict>
 		</array>
 		<key>uninstall_method</key>
@@ -37573,7 +37443,7 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>159.0.4402.70</string>
+		<string>159.0.4402.72</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -37709,51 +37579,6 @@ exit 0</string>
 	<dict>
 		<key>autoremove</key>
 		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>category</key>
-		<string>Productivity</string>
-		<key>description</key>
-		<string>Microsoft Edge web browser</string>
-		<key>developer</key>
-		<string>Microsoft</string>
-		<key>display_name</key>
-		<string>Microsoft Edge</string>
-		<key>installed_size</key>
-		<integer>979592</integer>
-		<key>installer_item_hash</key>
-		<string>69eacea288d49d56826a486b33dfeaed2619f194481440e1b44f4e2de59ac667</string>
-		<key>installer_item_location</key>
-		<string>apps/Microsoft/Microsoft_Edge-159.0.4402.55.pkg</string>
-		<key>installer_item_size</key>
-		<integer>439418</integer>
-		<key>minimum_os_version</key>
-		<string>10.10.0</string>
-		<key>name</key>
-		<string>MicrosoftEdge</string>
-		<key>receipts</key>
-		<array>
-			<dict>
-				<key>installed_size</key>
-				<integer>979592</integer>
-				<key>packageid</key>
-				<string>com.microsoft.edgemac</string>
-				<key>version</key>
-				<string>159.0.4402.55</string>
-			</dict>
-		</array>
-		<key>uninstall_method</key>
-		<string>removepackages</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>159.0.4402.55</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
 		<key>blocking_applications</key>
 		<array>
 			<string>Microsoft Remote Desktop</string>
@@ -38345,72 +38170,6 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>11.4.4</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Your AI partner on desktop. Fast, focused, and designed for deep work.</string>
-		<key>developer</key>
-		<string>Anthropic PBC</string>
-		<key>display_name</key>
-		<string>Claude</string>
-		<key>installer_item_hash</key>
-		<string>23b7ca30184ad4242c62594e209bdb3a6df733c534f2568412323350beb7d9e2</string>
-		<key>installer_item_location</key>
-		<string>apps/Claude/Claude-19.39161.1.dmg</string>
-		<key>installer_item_size</key>
-		<integer>452346</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.anthropic.claudefordesktop</string>
-				<key>CFBundleName</key>
-				<string>Claude</string>
-				<key>CFBundleShortVersionString</key>
-				<string>19.39161.1</string>
-				<key>CFBundleVersion</key>
-				<string>19.39161.1</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/Claude.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Claude.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Claude</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>19.39161.1</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -38492,11 +38251,11 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Claude</string>
 		<key>installer_item_hash</key>
-		<string>45333a91621182152bc54f5ca9ab17ebee990463cb00b2bd5d851ba8224e5aa1</string>
+		<string>408fd4fb552b4af12eab24a3f6b8853bc69a2d2ed88074e5909568dbe8903fd0</string>
 		<key>installer_item_location</key>
-		<string>apps/Claude/Claude-19.28495.1.dmg</string>
+		<string>apps/Claude/Claude-19.56994.1.dmg</string>
 		<key>installer_item_size</key>
-		<integer>446099</integer>
+		<integer>425791</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -38507,9 +38266,9 @@ exit 0</string>
 				<key>CFBundleName</key>
 				<string>Claude</string>
 				<key>CFBundleShortVersionString</key>
-				<string>19.28495.1</string>
+				<string>19.56994.1</string>
 				<key>CFBundleVersion</key>
-				<string>19.28495.1</string>
+				<string>19.56994.1</string>
 				<key>minosversion</key>
 				<string>13.0</string>
 				<key>path</key>
@@ -38542,7 +38301,73 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>19.28495.1</string>
+		<string>19.56994.1</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>description</key>
+		<string>Your AI partner on desktop. Fast, focused, and designed for deep work.</string>
+		<key>developer</key>
+		<string>Anthropic PBC</string>
+		<key>display_name</key>
+		<string>Claude</string>
+		<key>installer_item_hash</key>
+		<string>731e6dd7df946544f6532a08c0c47aa1e572e665eee419f59b2ff0792708e005</string>
+		<key>installer_item_location</key>
+		<string>apps/Claude/Claude-20.3155.1.dmg</string>
+		<key>installer_item_size</key>
+		<integer>436147</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.anthropic.claudefordesktop</string>
+				<key>CFBundleName</key>
+				<string>Claude</string>
+				<key>CFBundleShortVersionString</key>
+				<string>20.3155.1</string>
+				<key>CFBundleVersion</key>
+				<string>20.3155.1</string>
+				<key>minosversion</key>
+				<string>13.0</string>
+				<key>path</key>
+				<string>/Applications/Claude.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Claude.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>13.0</string>
+		<key>name</key>
+		<string>Claude</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>unattended_uninstall</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>20.3155.1</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -41168,72 +40993,6 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Codex</string>
 		<key>installer_item_hash</key>
-		<string>198498370d7babd1963b1883ae74c389fbe76d392df0d0206a7e685693998e46</string>
-		<key>installer_item_location</key>
-		<string>apps/Codex/Codex-26.1215.22330.dmg</string>
-		<key>installer_item_size</key>
-		<integer>588737</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.openai.codex</string>
-				<key>CFBundleName</key>
-				<string>ChatGPT</string>
-				<key>CFBundleShortVersionString</key>
-				<string>26.1215.22330</string>
-				<key>CFBundleVersion</key>
-				<string>43690</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/ChatGPT.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>ChatGPT.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Codex</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>26.1215.22330</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Tool designed to help developers manage multiple coding agents, run tasks in parallel, and collaborate on software projects.</string>
-		<key>developer</key>
-		<string>OpenAI</string>
-		<key>display_name</key>
-		<string>Codex</string>
-		<key>installer_item_hash</key>
 		<string>91fc4b809c2730b39e57d9adbc6b30c669ef074c900ca28c63a1e0b6fa41268c</string>
 		<key>installer_item_location</key>
 		<string>apps/Codex/Codex-26.803.81509.dmg</string>
@@ -41300,11 +41059,11 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Codex</string>
 		<key>installer_item_hash</key>
-		<string>c506f467fe0a4b02a479dbc160d7e643faf4908a7270e23365e3b05a80e95711</string>
+		<string>722f35977017f7bfb339f1ccc6e4232068c8851b0e86b27192413b470d4f73b8</string>
 		<key>installer_item_location</key>
-		<string>apps/Codex/Codex-26.1212.42035.dmg</string>
+		<string>apps/Codex/Codex-26.1218.51550.dmg</string>
 		<key>installer_item_size</key>
-		<integer>568357</integer>
+		<integer>589645</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -41315,9 +41074,9 @@ exit 0</string>
 				<key>CFBundleName</key>
 				<string>ChatGPT</string>
 				<key>CFBundleShortVersionString</key>
-				<string>26.1212.42035</string>
+				<string>26.1218.51550</string>
 				<key>CFBundleVersion</key>
-				<string>42895</string>
+				<string>48034</string>
 				<key>minosversion</key>
 				<string>13.0</string>
 				<key>path</key>
@@ -41350,7 +41109,7 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>26.1212.42035</string>
+		<string>26.1218.51550</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -41415,72 +41174,6 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>2.7.0.48109</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>category</key>
-		<string>Browsers</string>
-		<key>description</key>
-		<string>The new Brave browser blocks ads and trackers that slow you down and invade your privacy. Discover a new way of thinking about how the web can work.</string>
-		<key>developer</key>
-		<string>Brave Software Inc.</string>
-		<key>display_name</key>
-		<string>Brave Browser</string>
-		<key>installer_item_hash</key>
-		<string>f7d080c991d4dcfa1472eefb0b34e1391fe3f2b3e6ea397194993aad237ac2a4</string>
-		<key>installer_item_location</key>
-		<string>apps/Brave/Brave-159.1.101.66.dmg</string>
-		<key>installer_item_size</key>
-		<integer>363034</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.brave.Browser</string>
-				<key>CFBundleName</key>
-				<string>Brave</string>
-				<key>CFBundleShortVersionString</key>
-				<string>159.1.101.66</string>
-				<key>CFBundleVersion</key>
-				<string>201.66</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/Brave Browser.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Brave Browser.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Brave</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>159.1.101.66</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -41680,6 +41373,72 @@ exit 0</string>
 		<true/>
 		<key>version</key>
 		<string>113.1.51.114</string>
+	</dict>
+	<dict>
+		<key>autoremove</key>
+		<false/>
+		<key>catalogs</key>
+		<array>
+			<string>testing</string>
+		</array>
+		<key>category</key>
+		<string>Browsers</string>
+		<key>description</key>
+		<string>The new Brave browser blocks ads and trackers that slow you down and invade your privacy. Discover a new way of thinking about how the web can work.</string>
+		<key>developer</key>
+		<string>Brave Software Inc.</string>
+		<key>display_name</key>
+		<string>Brave Browser</string>
+		<key>installer_item_hash</key>
+		<string>09e82ff13b65825947aedcafa5cce57b327aafbc482f8f64a437fc69fab52d87</string>
+		<key>installer_item_location</key>
+		<string>apps/Brave/Brave-159.1.101.68.dmg</string>
+		<key>installer_item_size</key>
+		<integer>362858</integer>
+		<key>installer_type</key>
+		<string>copy_from_dmg</string>
+		<key>installs</key>
+		<array>
+			<dict>
+				<key>CFBundleIdentifier</key>
+				<string>com.brave.Browser</string>
+				<key>CFBundleName</key>
+				<string>Brave</string>
+				<key>CFBundleShortVersionString</key>
+				<string>159.1.101.68</string>
+				<key>CFBundleVersion</key>
+				<string>201.68</string>
+				<key>minosversion</key>
+				<string>13.0</string>
+				<key>path</key>
+				<string>/Applications/Brave Browser.app</string>
+				<key>type</key>
+				<string>application</string>
+				<key>version_comparison_key</key>
+				<string>CFBundleShortVersionString</string>
+			</dict>
+		</array>
+		<key>items_to_copy</key>
+		<array>
+			<dict>
+				<key>destination_path</key>
+				<string>/Applications</string>
+				<key>source_item</key>
+				<string>Brave Browser.app</string>
+			</dict>
+		</array>
+		<key>minimum_os_version</key>
+		<string>13.0</string>
+		<key>name</key>
+		<string>Brave</string>
+		<key>unattended_install</key>
+		<true/>
+		<key>uninstall_method</key>
+		<string>remove_copied_items</string>
+		<key>uninstallable</key>
+		<true/>
+		<key>version</key>
+		<string>159.1.101.68</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -45001,11 +44760,11 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Rectangle</string>
 		<key>installer_item_hash</key>
-		<string>139cf4dc8ad8602ec942b72a10d0758b24619196246546bd3fb96f0299d6b8af</string>
+		<string>b01cbc6308cbaa9130c80dd51e326abe404eda78e1485c5f090167270173827a</string>
 		<key>installer_item_location</key>
-		<string>apps/Rectangle/Rectangle-2.0.6.dmg</string>
+		<string>apps/Rectangle/Rectangle-2.0.7.dmg</string>
 		<key>installer_item_size</key>
-		<integer>5298</integer>
+		<integer>5324</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -45016,9 +44775,9 @@ exit 0</string>
 				<key>CFBundleName</key>
 				<string>Rectangle</string>
 				<key>CFBundleShortVersionString</key>
-				<string>2.0.6</string>
+				<string>2.0.7</string>
 				<key>CFBundleVersion</key>
-				<string>113</string>
+				<string>114</string>
 				<key>minosversion</key>
 				<string>14.0</string>
 				<key>path</key>
@@ -45054,7 +44813,7 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.0.6</string>
+		<string>2.0.7</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -45318,11 +45077,11 @@ exit 0</string>
 		<key>display_name</key>
 		<string>Vorssaint</string>
 		<key>installer_item_hash</key>
-		<string>38adcdfd768502cf14b926eff73c5be1b8c41b5c008ef9f0ce086204f86169de</string>
+		<string>dbc8bbc2d9bad40aea49432e87625a22b9d82348b77c3365eaa1e41271990523</string>
 		<key>installer_item_location</key>
-		<string>apps/Vorssaint/Vorssaint-3.4.6.dmg</string>
+		<string>apps/Vorssaint/Vorssaint-3.4.7.dmg</string>
 		<key>installer_item_size</key>
-		<integer>29664</integer>
+		<integer>30570</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -45333,9 +45092,9 @@ exit 0</string>
 				<key>CFBundleName</key>
 				<string>Vorssaint</string>
 				<key>CFBundleShortVersionString</key>
-				<string>3.4.6</string>
+				<string>3.4.7</string>
 				<key>CFBundleVersion</key>
-				<string>108</string>
+				<string>109</string>
 				<key>minosversion</key>
 				<string>14.0</string>
 				<key>path</key>
@@ -45368,7 +45127,7 @@ exit 0</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>3.4.6</string>
+		<string>3.4.7</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -48004,74 +47763,6 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 		<key>display_name</key>
 		<string>Raycast</string>
 		<key>installer_item_hash</key>
-		<string>51bd5688ad77742948873172a5382f8d250e24ba1e50c4a8c512a1aee0579ac3</string>
-		<key>installer_item_location</key>
-		<string>apps/Raycast/Raycast-2.17.1.0.dmg</string>
-		<key>installer_item_size</key>
-		<integer>165408</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>com.raycast.macos</string>
-				<key>CFBundleName</key>
-				<string>Raycast</string>
-				<key>CFBundleShortVersionString</key>
-				<string>2.17.1.0</string>
-				<key>CFBundleVersion</key>
-				<string>0</string>
-				<key>minosversion</key>
-				<string>26.0</string>
-				<key>path</key>
-				<string>/Applications/Raycast.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Raycast.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>26.0</string>
-		<key>name</key>
-		<string>Raycast</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>unattended_uninstall</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>2.17.1.0</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Supercharged productivity
-
-Raycast is a blazingly fast, totally extendable launcher. It lets you complete tasks, calculate, share common links, and much more.</string>
-		<key>developer</key>
-		<string>Raycast Technologies Inc</string>
-		<key>display_name</key>
-		<string>Raycast</string>
-		<key>installer_item_hash</key>
 		<string>232b19a6f52a962360d3ce93243dc59182eeab77139553e5d7ff34dea7b45cdd</string>
 		<key>installer_item_location</key>
 		<string>apps/Raycast/Raycast-1.104.25.dmg</string>
@@ -48208,11 +47899,11 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 		<key>display_name</key>
 		<string>Raycast</string>
 		<key>installer_item_hash</key>
-		<string>0338fa4dc8420128a36d7391ea46928e63b060fb2047ceec44346e3cfc47b4fa</string>
+		<string>8c6d8b8e03d3b66b9f1cad9bd9cb4ab9e16846ec3e17ddb1255762c2ba93369d</string>
 		<key>installer_item_location</key>
-		<string>apps/Raycast/Raycast-2.18.0.0.dmg</string>
+		<string>apps/Raycast/Raycast-2.18.1.0.dmg</string>
 		<key>installer_item_size</key>
-		<integer>166241</integer>
+		<integer>166324</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -48223,7 +47914,7 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 				<key>CFBundleName</key>
 				<string>Raycast</string>
 				<key>CFBundleShortVersionString</key>
-				<string>2.18.0.0</string>
+				<string>2.18.1.0</string>
 				<key>CFBundleVersion</key>
 				<string>0</string>
 				<key>minosversion</key>
@@ -48258,7 +47949,7 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.18.0.0</string>
+		<string>2.18.1.0</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -48338,11 +48029,11 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 		<key>display_name</key>
 		<string>Handbrake</string>
 		<key>installer_item_hash</key>
-		<string>4afe27aaa77a7bbb0dcda1a335d96a5f53649f2649fb84de6982ffecc35de9d7</string>
+		<string>8d3de56b9a72146bb1804e53af56a97816509f98f478a520e8ea15499ed31309</string>
 		<key>installer_item_location</key>
-		<string>apps/Handbrake/Handbrake-1.11.2.dmg</string>
+		<string>apps/Handbrake/Handbrake-1.12.0.dmg</string>
 		<key>installer_item_size</key>
-		<integer>46853</integer>
+		<integer>49965</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -48353,9 +48044,9 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 				<key>CFBundleName</key>
 				<string>HandBrake</string>
 				<key>CFBundleShortVersionString</key>
-				<string>1.11.2</string>
+				<string>1.12.0</string>
 				<key>CFBundleVersion</key>
-				<string>2026060700</string>
+				<string>2026122000</string>
 				<key>minosversion</key>
 				<string>10.13.4</string>
 				<key>path</key>
@@ -48386,7 +48077,7 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>1.11.2</string>
+		<string>1.12.0</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -49032,13 +48723,13 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 		<key>display_name</key>
 		<string>Zoom</string>
 		<key>installed_size</key>
-		<integer>872415</integer>
+		<integer>914762</integer>
 		<key>installer_item_hash</key>
-		<string>f880af3051cdc08a89d94575227570fe2d7d7a155ca7632be7fe66598de8a089</string>
+		<string>546eb348f5db77157db22be5e6e3070cc1403e846bb112388e7376bc6c87de2b</string>
 		<key>installer_item_location</key>
-		<string>apps/Zoom/Zoom-7.2.5.90525.pkg</string>
+		<string>apps/Zoom/Zoom-7.3.0.93366.pkg</string>
 		<key>installer_item_size</key>
-		<integer>376013</integer>
+		<integer>397260</integer>
 		<key>installs</key>
 		<array>
 			<dict>
@@ -49047,9 +48738,9 @@ Raycast is a blazingly fast, totally extendable launcher. It lets you complete t
 				<key>CFBundleName</key>
 				<string>zoom.us</string>
 				<key>CFBundleShortVersionString</key>
-				<string>7.2.5 (90525)</string>
+				<string>7.3.0 (93366)</string>
 				<key>CFBundleVersion</key>
-				<string>7.2.5.90525</string>
+				<string>7.3.0.93366</string>
 				<key>minosversion</key>
 				<string>10.15</string>
 				<key>path</key>
@@ -49072,11 +48763,11 @@ rm -rf /Applications/zoom.us.app
 		<array>
 			<dict>
 				<key>installed_size</key>
-				<integer>872415</integer>
+				<integer>914762</integer>
 				<key>packageid</key>
 				<string>us.zoom.pkg.videomeeting</string>
 				<key>version</key>
-				<string>7.2.5.90525</string>
+				<string>7.3.0.93366</string>
 			</dict>
 		</array>
 		<key>unattended_install</key>
@@ -49088,69 +48779,7 @@ rm -rf /Applications/zoom.us.app
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>7.2.5.90525</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string>Fast Terminal app based in Rust.</string>
-		<key>developer</key>
-		<string>Denver Technologies</string>
-		<key>display_name</key>
-		<string>Warp</string>
-		<key>force_munkiimport</key>
-		<true/>
-		<key>installer_item_hash</key>
-		<string>727a732973121f3d23c1c766b73418e5290ac00672eb95201cfbf087799d0c94</string>
-		<key>installer_item_location</key>
-		<string>apps/Warp/Warp-0.2026.12.09.08.19.01.dmg</string>
-		<key>installer_item_size</key>
-		<integer>333587</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>dev.warp.Warp-Stable</string>
-				<key>CFBundleName</key>
-				<string>Warp</string>
-				<key>CFBundleShortVersionString</key>
-				<string>0.2026.12.09.08.19.01</string>
-				<key>CFBundleVersion</key>
-				<string>0.2026.12.09.08.19.01</string>
-				<key>path</key>
-				<string>/Applications/Warp.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Warp.app</string>
-			</dict>
-		</array>
-		<key>name</key>
-		<string>Warp</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>0.2026.12.09.08.19.01</string>
+		<string>7.3.0.93366</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -60480,11 +60109,11 @@ rm /Library/LaunchDaemons/com.nordvpn.macos.helper.plist</string>
 		<key>display_name</key>
 		<string>Ollama</string>
 		<key>installer_item_hash</key>
-		<string>60195066ca998e8efb22f3299418375062d580b6cec6fbdb7f1ecc45ebfca756</string>
+		<string>b2b6d9e1f92285e96c808cac72e1e01ee0be47fe65f85be97b3068d8bb9271b6</string>
 		<key>installer_item_location</key>
-		<string>apps/Ollama/Ollama-0.40.23.dmg</string>
+		<string>apps/Ollama/Ollama-0.40.25.dmg</string>
 		<key>installer_item_size</key>
-		<integer>236536</integer>
+		<integer>237510</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -60495,9 +60124,9 @@ rm /Library/LaunchDaemons/com.nordvpn.macos.helper.plist</string>
 				<key>CFBundleName</key>
 				<string>Ollama</string>
 				<key>CFBundleShortVersionString</key>
-				<string>0.40.23</string>
+				<string>0.40.25</string>
 				<key>CFBundleVersion</key>
-				<string>0.40.23</string>
+				<string>0.40.25</string>
 				<key>minosversion</key>
 				<string>14.0</string>
 				<key>path</key>
@@ -60542,7 +60171,7 @@ exit</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>0.40.23</string>
+		<string>0.40.25</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -60552,34 +60181,34 @@ exit</string>
 			<string>testing</string>
 		</array>
 		<key>description</key>
-		<string>Google's agentic development platform, evolving the IDE into the agent-first era.</string>
+		<string>Get up and running with Llama 3.2, Mistral, Gemma 2, and other large language models.</string>
 		<key>developer</key>
-		<string>Google</string>
+		<string>Infra Technologies, Inc</string>
 		<key>display_name</key>
-		<string>Antigravity</string>
+		<string>Ollama</string>
 		<key>installer_item_hash</key>
-		<string>b09381027574fc6a62a7fe1c4ea626007212fbe8084797116469e3c7701f1f58</string>
+		<string>5eb2f10b94092f0e8cfee01ddcfdeea9db01edc763779f560048abff78078579</string>
 		<key>installer_item_location</key>
-		<string>apps/Antigravity/Antigravity-2.42.0.dmg</string>
+		<string>apps/Ollama/Ollama-0.40.26.dmg</string>
 		<key>installer_item_size</key>
-		<integer>252780</integer>
+		<integer>241293</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
 		<array>
 			<dict>
 				<key>CFBundleIdentifier</key>
-				<string>com.google.antigravity</string>
+				<string>com.electron.ollama</string>
 				<key>CFBundleName</key>
-				<string>Antigravity</string>
+				<string>Ollama</string>
 				<key>CFBundleShortVersionString</key>
-				<string>2.42.0</string>
+				<string>0.40.26</string>
 				<key>CFBundleVersion</key>
-				<string>2.42.0</string>
+				<string>0.40.26</string>
 				<key>minosversion</key>
-				<string>13.0</string>
+				<string>14.0</string>
 				<key>path</key>
-				<string>/Applications/Antigravity.app</string>
+				<string>/Applications/Ollama.app</string>
 				<key>type</key>
 				<string>application</string>
 				<key>version_comparison_key</key>
@@ -60592,13 +60221,25 @@ exit</string>
 				<key>destination_path</key>
 				<string>/Applications</string>
 				<key>source_item</key>
-				<string>Antigravity.app</string>
+				<string>Ollama.app</string>
 			</dict>
 		</array>
 		<key>minimum_os_version</key>
-		<string>13.0</string>
+		<string>14.0</string>
 		<key>name</key>
-		<string>Antigravity</string>
+		<string>Ollama</string>
+		<key>postinstall_script</key>
+		<string>#!/bin/bash
+
+# Script built from: https://github.com/ollama/ollama/issues/851#issuecomment-1889808636
+# Please note admin rights are still needed as the file that records whether first time run has completed is located in the Users home folder. see https://github.com/ollama/ollama/issues/6814
+
+# Install Command Line Tools
+if ! [ -f /usr/local/bin/ollama ]; then
+  /usr/bin/touch /usr/local/bin/ollama ; /bin/ln -s -f /Applications/Ollama.app/Contents/Resources/ollama /usr/local/bin/ollama
+fi
+
+exit</string>
 		<key>unattended_install</key>
 		<true/>
 		<key>unattended_uninstall</key>
@@ -60608,7 +60249,7 @@ exit</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.42.0</string>
+		<string>0.40.26</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -60690,11 +60331,11 @@ exit</string>
 		<key>display_name</key>
 		<string>Antigravity</string>
 		<key>installer_item_hash</key>
-		<string>60356ef7daa07e826567e5f6e6e2408c51acc0d0bdfca0e70996095739382ae4</string>
+		<string>4f7a344fe4c299d7faa0ce40a95874750e1f63b36078d4d958b68453877b2acb</string>
 		<key>installer_item_location</key>
-		<string>apps/Antigravity/Antigravity-2.41.2.dmg</string>
+		<string>apps/Antigravity/Antigravity-2.43.1.dmg</string>
 		<key>installer_item_size</key>
-		<integer>252956</integer>
+		<integer>255936</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -60705,9 +60346,9 @@ exit</string>
 				<key>CFBundleName</key>
 				<string>Antigravity</string>
 				<key>CFBundleShortVersionString</key>
-				<string>2.41.2</string>
+				<string>2.43.1</string>
 				<key>CFBundleVersion</key>
-				<string>2.41.2</string>
+				<string>2.43.1</string>
 				<key>minosversion</key>
 				<string>13.0</string>
 				<key>path</key>
@@ -60740,7 +60381,7 @@ exit</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>2.41.2</string>
+		<string>2.43.1</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>
@@ -60822,11 +60463,11 @@ exit</string>
 		<key>display_name</key>
 		<string>Signal Desktop</string>
 		<key>installer_item_hash</key>
-		<string>fb65049532c947c2dac8abcf51ba455092c3ca268d566b9f54b0eeb707618d8c</string>
+		<string>98773ddd0cf2b6d51e36efa8f77ff7c4f24084b7127ea599ca95d9039d0b969f</string>
 		<key>installer_item_location</key>
-		<string>apps/Signal/signal-desktop-mac-universal-8.38.0.dmg</string>
+		<string>apps/Signal/signal-desktop-mac-universal-8.39.3.dmg</string>
 		<key>installer_item_size</key>
-		<integer>262225</integer>
+		<integer>262904</integer>
 		<key>installer_type</key>
 		<string>copy_from_dmg</string>
 		<key>installs</key>
@@ -60837,7 +60478,7 @@ exit</string>
 				<key>CFBundleName</key>
 				<string>Signal</string>
 				<key>CFBundleShortVersionString</key>
-				<string>8.38.0</string>
+				<string>8.39.3</string>
 				<key>CFBundleVersion</key>
 				<string>1</string>
 				<key>minosversion</key>
@@ -60870,71 +60511,7 @@ exit</string>
 		<key>uninstallable</key>
 		<true/>
 		<key>version</key>
-		<string>8.38.0</string>
-	</dict>
-	<dict>
-		<key>autoremove</key>
-		<false/>
-		<key>catalogs</key>
-		<array>
-			<string>testing</string>
-		</array>
-		<key>description</key>
-		<string> </string>
-		<key>developer</key>
-		<string>RIDDLE QUIET VENTURES, LLC</string>
-		<key>display_name</key>
-		<string>Signal Desktop</string>
-		<key>installer_item_hash</key>
-		<string>7d5761ccab9db987b9bd9a5cee2b180e38e51fdc519720f496eaa5b4e0bad82f</string>
-		<key>installer_item_location</key>
-		<string>apps/Signal/signal-desktop-mac-universal-8.39.1.dmg</string>
-		<key>installer_item_size</key>
-		<integer>262905</integer>
-		<key>installer_type</key>
-		<string>copy_from_dmg</string>
-		<key>installs</key>
-		<array>
-			<dict>
-				<key>CFBundleIdentifier</key>
-				<string>org.whispersystems.signal-desktop</string>
-				<key>CFBundleName</key>
-				<string>Signal</string>
-				<key>CFBundleShortVersionString</key>
-				<string>8.39.1</string>
-				<key>CFBundleVersion</key>
-				<string>1</string>
-				<key>minosversion</key>
-				<string>13.0</string>
-				<key>path</key>
-				<string>/Applications/Signal.app</string>
-				<key>type</key>
-				<string>application</string>
-				<key>version_comparison_key</key>
-				<string>CFBundleShortVersionString</string>
-			</dict>
-		</array>
-		<key>items_to_copy</key>
-		<array>
-			<dict>
-				<key>destination_path</key>
-				<string>/Applications</string>
-				<key>source_item</key>
-				<string>Signal.app</string>
-			</dict>
-		</array>
-		<key>minimum_os_version</key>
-		<string>13.0</string>
-		<key>name</key>
-		<string>Signal_Desktop</string>
-		<key>unattended_install</key>
-		<true/>
-		<key>uninstall_method</key>
-		<string>remove_copied_items</string>
-		<key>uninstallable</key>
-		<true/>
-		<key>version</key>
-		<string>8.39.1</string>
+		<string>8.39.3</string>
 	</dict>
 	<dict>
 		<key>autoremove</key>

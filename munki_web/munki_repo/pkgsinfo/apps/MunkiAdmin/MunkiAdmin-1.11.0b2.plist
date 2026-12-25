@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-18T06:14:22Z</date>
+		<date>2026-12-20T06:17:08Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -20,34 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string> </string>
+	<string>macOS app for managing Munki repositories</string>
 	<key>developer</key>
-	<string>RIDDLE QUIET VENTURES, LLC</string>
+	<string>Hannes Juutilainen</string>
 	<key>display_name</key>
-	<string>Signal Desktop</string>
+	<string>MunkiAdmin</string>
 	<key>installer_item_hash</key>
-	<string>7d5761ccab9db987b9bd9a5cee2b180e38e51fdc519720f496eaa5b4e0bad82f</string>
+	<string>d87c3a1f81144f4dbe2606b49878e049ec4e83cfcdedf29c82c3777c1789d0ff</string>
 	<key>installer_item_location</key>
-	<string>apps/Signal/signal-desktop-mac-universal-8.39.1.dmg</string>
+	<string>apps/MunkiAdmin/MunkiAdmin-1.11.0b2.dmg</string>
 	<key>installer_item_size</key>
-	<integer>262905</integer>
+	<integer>3593</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.whispersystems.signal-desktop</string>
+			<string>com.hjuutilainen.MunkiAdmin</string>
 			<key>CFBundleName</key>
-			<string>Signal</string>
+			<string>MunkiAdmin</string>
 			<key>CFBundleShortVersionString</key>
-			<string>8.39.1</string>
+			<string>1.11.0b2</string>
 			<key>CFBundleVersion</key>
-			<string>1</string>
+			<string>1.11.0b2</string>
 			<key>minosversion</key>
-			<string>13.0</string>
+			<string>12.0</string>
 			<key>path</key>
-			<string>/Applications/Signal.app</string>
+			<string>/Applications/MunkiAdmin.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -60,13 +60,13 @@
 			<key>destination_path</key>
 			<string>/Applications</string>
 			<key>source_item</key>
-			<string>Signal.app</string>
+			<string>MunkiAdmin.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>13.0</string>
+	<string>12.0</string>
 	<key>name</key>
-	<string>Signal_Desktop</string>
+	<string>MunkiAdmin</string>
 	<key>unattended_install</key>
 	<true/>
 	<key>uninstall_method</key>
@@ -74,6 +74,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>8.39.1</string>
+	<string>1.11.0b2</string>
 </dict>
 </plist>

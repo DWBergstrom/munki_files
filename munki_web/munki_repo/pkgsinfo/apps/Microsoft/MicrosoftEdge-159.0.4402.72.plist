@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-18T06:09:54Z</date>
+		<date>2026-12-20T06:16:32Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -28,13 +28,13 @@
 	<key>display_name</key>
 	<string>Microsoft Edge</string>
 	<key>installed_size</key>
-	<integer>982130</integer>
+	<integer>981938</integer>
 	<key>installer_item_hash</key>
-	<string>4533e6f5f79ea209c5d4dcb001105844d19d0ddd393345521456aa47a44470af</string>
+	<string>3ff8715bf4d0b7ea3960369573da5990eae0b04023d90ec92b1db8de4f42fdd3</string>
 	<key>installer_item_location</key>
-	<string>apps/Microsoft/Microsoft_Edge-159.0.4402.70.pkg</string>
+	<string>apps/Microsoft/Microsoft_Edge-159.0.4402.72.pkg</string>
 	<key>installer_item_size</key>
-	<integer>440336</integer>
+	<integer>440228</integer>
 	<key>minimum_os_version</key>
 	<string>10.10.0</string>
 	<key>name</key>
@@ -43,11 +43,11 @@
 	<array>
 		<dict>
 			<key>installed_size</key>
-			<integer>982130</integer>
+			<integer>981938</integer>
 			<key>packageid</key>
 			<string>com.microsoft.edgemac</string>
 			<key>version</key>
-			<string>159.0.4402.70</string>
+			<string>159.0.4402.72</string>
 		</dict>
 	</array>
 	<key>uninstall_method</key>
@@ -55,6 +55,6 @@
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>159.0.4402.70</string>
+	<string>159.0.4402.72</string>
 </dict>
 </plist>

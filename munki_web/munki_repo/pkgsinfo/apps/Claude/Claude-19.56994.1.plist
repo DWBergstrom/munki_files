@@ -7,11 +7,11 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-16T06:04:43Z</date>
+		<date>2026-12-23T05:59:13Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
@@ -20,32 +20,34 @@
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Mozilla Firefox is a free and open source web browser.</string>
+	<string>Your AI partner on desktop. Fast, focused, and designed for deep work.</string>
+	<key>developer</key>
+	<string>Anthropic PBC</string>
 	<key>display_name</key>
-	<string>Mozilla Firefox</string>
+	<string>Claude</string>
 	<key>installer_item_hash</key>
-	<string>f992f44077efb801d011b7930d8767683281653d1b7ca8c17c0e8251c2b65835</string>
+	<string>408fd4fb552b4af12eab24a3f6b8853bc69a2d2ed88074e5909568dbe8903fd0</string>
 	<key>installer_item_location</key>
-	<string>apps/firefox/Firefox-162.0.1.dmg</string>
+	<string>apps/Claude/Claude-19.56994.1.dmg</string>
 	<key>installer_item_size</key>
-	<integer>164853</integer>
+	<integer>425791</integer>
 	<key>installer_type</key>
 	<string>copy_from_dmg</string>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>org.mozilla.firefox</string>
+			<string>com.anthropic.claudefordesktop</string>
 			<key>CFBundleName</key>
-			<string>Firefox</string>
+			<string>Claude</string>
 			<key>CFBundleShortVersionString</key>
-			<string>162.0.1</string>
+			<string>19.56994.1</string>
 			<key>CFBundleVersion</key>
-			<string>16226.12.14</string>
+			<string>19.56994.1</string>
 			<key>minosversion</key>
-			<string>10.15.0</string>
+			<string>13.0</string>
 			<key>path</key>
-			<string>/Applications/Firefox.app</string>
+			<string>/Applications/Claude.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
@@ -57,23 +59,23 @@
 		<dict>
 			<key>destination_path</key>
 			<string>/Applications</string>
-			<key>mode</key>
-			<string>ug+w,o-w</string>
 			<key>source_item</key>
-			<string>Firefox.app</string>
+			<string>Claude.app</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>10.15.0</string>
+	<string>13.0</string>
 	<key>name</key>
-	<string>Firefox</string>
+	<string>Claude</string>
 	<key>unattended_install</key>
+	<true/>
+	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
 	<string>remove_copied_items</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>162.0.1</string>
+	<string>19.56994.1</string>
 </dict>
 </plist>

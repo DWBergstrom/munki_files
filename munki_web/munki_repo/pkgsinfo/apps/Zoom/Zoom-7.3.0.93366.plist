@@ -7,80 +7,85 @@
 		<key>created_by</key>
 		<string>dwbergstrom</string>
 		<key>creation_date</key>
-		<date>2026-12-16T06:12:24Z</date>
+		<date>2026-12-23T06:15:11Z</date>
 		<key>munki_version</key>
 		<string>7.3.0.5808</string>
 		<key>os_version</key>
-		<string>27.2.1</string>
+		<string>27.3</string>
 	</dict>
 	<key>autoremove</key>
 	<false/>
 	<key>blocking_applications</key>
-	<array/>
+	<array>
+		<string>zoom.us</string>
+	</array>
 	<key>catalogs</key>
 	<array>
 		<string>testing</string>
 	</array>
 	<key>description</key>
-	<string>Move and resize windows on macOS with keyboard shortcuts and snap areas.</string>
+	<string>The Zoom app provides cloud-hosted video conferencing, plus online meetings and group messaging.</string>
 	<key>developer</key>
-	<string>Knollsoft</string>
+	<string>Zoom Video Communications, Inc.</string>
 	<key>display_name</key>
-	<string>Rectangle</string>
+	<string>Zoom</string>
+	<key>installed_size</key>
+	<integer>914762</integer>
 	<key>installer_item_hash</key>
-	<string>139cf4dc8ad8602ec942b72a10d0758b24619196246546bd3fb96f0299d6b8af</string>
+	<string>546eb348f5db77157db22be5e6e3070cc1403e846bb112388e7376bc6c87de2b</string>
 	<key>installer_item_location</key>
-	<string>apps/Rectangle/Rectangle-2.0.6.dmg</string>
+	<string>apps/Zoom/Zoom-7.3.0.93366.pkg</string>
 	<key>installer_item_size</key>
-	<integer>5298</integer>
-	<key>installer_type</key>
-	<string>copy_from_dmg</string>
+	<integer>397260</integer>
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>CFBundleIdentifier</key>
-			<string>com.knollsoft.Rectangle</string>
+			<string>us.zoom.xos</string>
 			<key>CFBundleName</key>
-			<string>Rectangle</string>
+			<string>zoom.us</string>
 			<key>CFBundleShortVersionString</key>
-			<string>2.0.6</string>
+			<string>7.3.0 (93366)</string>
 			<key>CFBundleVersion</key>
-			<string>113</string>
+			<string>7.3.0.93366</string>
 			<key>minosversion</key>
-			<string>14.0</string>
+			<string>10.15</string>
 			<key>path</key>
-			<string>/Applications/Rectangle.app</string>
+			<string>/Applications/zoom.us.app</string>
 			<key>type</key>
 			<string>application</string>
 			<key>version_comparison_key</key>
-			<string>CFBundleShortVersionString</string>
-		</dict>
-	</array>
-	<key>items_to_copy</key>
-	<array>
-		<dict>
-			<key>destination_path</key>
-			<string>/Applications</string>
-			<key>source_item</key>
-			<string>Rectangle.app</string>
+			<string>CFBundleVersion</string>
 		</dict>
 	</array>
 	<key>minimum_os_version</key>
-	<string>14.0</string>
+	<string>10.15</string>
 	<key>name</key>
-	<string>Rectangle</string>
+	<string>Zoom</string>
 	<key>postuninstall_script</key>
-	<string>#!/bin/bash
-/usr/bin/pkill -9 Rectangle</string>
+	<string>#!/bin/sh
+rm -rf /Applications/zoom.us.app
+</string>
+	<key>receipts</key>
+	<array>
+		<dict>
+			<key>installed_size</key>
+			<integer>914762</integer>
+			<key>packageid</key>
+			<string>us.zoom.pkg.videomeeting</string>
+			<key>version</key>
+			<string>7.3.0.93366</string>
+		</dict>
+	</array>
 	<key>unattended_install</key>
 	<true/>
 	<key>unattended_uninstall</key>
 	<true/>
 	<key>uninstall_method</key>
-	<string>remove_copied_items</string>
+	<string>removepackages</string>
 	<key>uninstallable</key>
 	<true/>
 	<key>version</key>
-	<string>2.0.6</string>
+	<string>7.3.0.93366</string>
 </dict>
 </plist>
